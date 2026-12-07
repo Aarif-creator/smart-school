@@ -26,14 +26,15 @@
                         </div><!-- /.box-tools -->
                     </div><!-- /.box-header -->
 
-                    <?php $theme_Setting =  $this->customlib->getCurrentThemeSetting();                    
-                  
+                    <?php $theme_Setting =  $this->customlib->getCurrentThemeSetting();
+                    $current_ui_style = $this->customlib->getAdminUiStyle();
                     ?>
 
                     <form role="form" id="theme_setting_form" method="post" enctype="multipart/form-data">
                         <div class="">
 
                             <input type="hidden" name="sch_id" value="<?php echo $result->id; ?>">
+                            <input type="hidden" name="admin_ui_style" id="admin_ui_style_input" value="<?php echo html_escape($current_ui_style); ?>">
                             <input type="hidden" name="theme_navigation" value="<?php echo $result->theme_navigation; ?>" class="theme_navigation">
                             <input type="hidden" name="theme_color" value="<?php echo $result->theme_color; ?>" class="theme_color">
                             <input type="hidden" name="theme_type" value="<?php echo $result->theme_type; ?>" class="theme_type">
@@ -44,6 +45,16 @@
                             <div class="box-body">
                                 <div class="row">
                                     <div class="col-md-12">
+                                        <h3 class="template-form-label mt5">Admin Panel Design</h3>
+                                        <div class="btn-group" role="group" style="margin-bottom:14px;">
+                                            <button type="button" class="btn btn-sm ui-style-btn <?php echo ($current_ui_style === 'classic') ? 'btn-primary' : 'btn-default'; ?>" data-style="classic">
+                                                <i class="fa fa-columns"></i> Classic (Original)
+                                            </button>
+                                            <button type="button" class="btn btn-sm ui-style-btn <?php echo ($current_ui_style === 'modern') ? 'btn-primary' : 'btn-default'; ?>" data-style="modern">
+                                                <i class="fa fa-sparkles fa-magic"></i> Modern Portal
+                                            </button>
+                                        </div>
+
                                         <h3 class="template-form-label mt5"><?php echo $this->lang->line('theme_mode_light_dark');?></h3> 
                                         <ul class="template-custom-option">
                                             <?php
@@ -200,7 +211,15 @@
 
 <script type="text/javascript">
     var base_url = '<?php echo base_url(); ?>';
+    var initialUiStyle = '<?php echo html_escape($current_ui_style); ?>';
     let theme_data_array = <?php echo json_encode($this->customlib->getCurrentThemeSetting()); ?> || {};
+
+    $(document).on('click', '.ui-style-btn', function() {
+        var style = $(this).data('style');
+        $('#admin_ui_style_input').val(style);
+        $('.ui-style-btn').removeClass('btn-primary').addClass('btn-default');
+        $(this).removeClass('btn-default').addClass('btn-primary');
+    });
 
 
     $(document).on('submit', '#theme_setting_form', function(e) {
@@ -232,6 +251,9 @@
                     errorMsg(message);
                 } else {
                     successMsg(data.message);
+                    if (initialUiStyle !== $('#admin_ui_style_input').val()) {
+                        setTimeout(function() { location.reload(); }, 600);
+                    }
                 }
                 $submitButton.button('reset');
             },

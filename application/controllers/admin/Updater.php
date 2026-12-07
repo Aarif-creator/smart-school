@@ -46,15 +46,10 @@ class Updater extends Admin_Controller
         $this->json_response($res);
     }
 
-    public function backup()
+    public function install()
     {
         $this->require_superadmin_ajax();
-        $preflight = $this->system_updater->preflight_check();
-        if (empty($preflight['ready'])) {
-            $this->json_response(array('ok' => false, 'message' => 'Pre-flight checks failed. Fix server readiness issues first.'));
-            return;
-        }
-        $res            = $this->system_updater->create_backup();
+        $res            = $this->system_updater->run_full_update();
         $res['backups'] = $this->system_updater->list_backups();
         $this->json_response($res);
     }
@@ -71,28 +66,6 @@ class Updater extends Admin_Controller
         $this->require_superadmin_ajax();
         $url = $this->input->post('package_url', true);
         $res = $this->system_updater->stage_remote_zip($url);
-        $this->json_response($res);
-    }
-
-    public function apply()
-    {
-        $this->require_superadmin_ajax();
-        $res = $this->system_updater->apply_update();
-        $this->json_response($res);
-    }
-
-    public function migrate()
-    {
-        $this->require_superadmin_ajax();
-        $res = $this->system_updater->run_migrations();
-        $this->json_response($res);
-    }
-
-    public function finalize()
-    {
-        $this->require_superadmin_ajax();
-        $res            = $this->system_updater->finalize();
-        $res['backups'] = $this->system_updater->list_backups();
         $this->json_response($res);
     }
 
@@ -120,6 +93,9 @@ class Updater extends Admin_Controller
 
     protected function json_response($payload)
     {
+        if (is_array($payload)) {
+            $payload['csrf_hash'] = $this->security->get_csrf_hash();
+        }
         $this->output
             ->set_content_type('application/json', 'utf-8')
             ->set_output(json_encode($payload));

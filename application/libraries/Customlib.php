@@ -747,6 +747,30 @@ class Customlib
         return $theme;
     }
 
+    public function getAdminUiStyle()
+    {
+        foreach (array(APPPATH . 'config/admin_ui_style.json', APPPATH . 'cache/admin_ui_style.json') as $path) {
+            if (is_file($path)) {
+                $data = json_decode(@file_get_contents($path), true);
+                if (isset($data['style']) && in_array($data['style'], array('classic', 'modern'), true)) {
+                    return $data['style'];
+                }
+            }
+        }
+        return 'classic';
+    }
+
+    public function setAdminUiStyle($style)
+    {
+        $style   = ($style === 'modern') ? 'modern' : 'classic';
+        $payload = json_encode(array('style' => $style));
+        $primary = APPPATH . 'config/admin_ui_style.json';
+        if (@file_put_contents($primary, $payload) !== false) {
+            return true;
+        }
+        return (@file_put_contents(APPPATH . 'cache/admin_ui_style.json', $payload) !== false);
+    }
+
     public function getRTL()
     {
         $rtl   = "";

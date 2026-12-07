@@ -619,6 +619,10 @@ class Schsettings extends Admin_Controller
             );
 
             $this->setting_model->add($data);
+            $ui_style = $this->input->post('admin_ui_style');
+            if (in_array($ui_style, array('classic', 'modern'), true)) {
+                $this->customlib->setAdminUiStyle($ui_style);
+            }
             $this->session->userdata['admin']['theme'] =[
                 'theme_color' => $this->input->post('theme_color'),
                 'theme_shadow' => $this->input->post('theme_shadow'),

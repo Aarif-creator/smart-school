@@ -353,6 +353,19 @@ class System_updater
             return array('ok' => false, 'message' => 'Please provide a valid HTTPS download URL.');
         }
 
+        $host = strtolower((string) parse_url($url, PHP_URL_HOST));
+        $allowed_suffixes = array('codemeonline.in', 'r2.dev', 'r2.cloudflarestorage.com', 'github.com', 'githubusercontent.com');
+        $host_allowed = false;
+        foreach ($allowed_suffixes as $suffix) {
+            if ($host === $suffix || substr($host, -strlen('.' . $suffix)) === '.' . $suffix) {
+                $host_allowed = true;
+                break;
+            }
+        }
+        if (!$host_allowed) {
+            return array('ok' => false, 'message' => 'Download URL host (' . $host . ') is not in the allowed list (codemeonline.in, Cloudflare R2, GitHub).');
+        }
+
         $dest_zip = $this->staging_root . 'package.zip';
         $fp       = @fopen($dest_zip, 'wb');
         if (!$fp) {
@@ -602,9 +615,9 @@ class System_updater
         // Clear staging
         $this->clear_directory($this->staging_root, array('.htaccess', 'index.html'));
 
-        // Clear application/cache except sessions, backups, index.html, .htaccess
+        // Clear application/cache except sessions, backups, index.html, .htaccess, admin_ui_style.json
         $cache_dir = APPPATH . 'cache/';
-        $this->clear_directory($cache_dir, array('sessions', 'backups', 'update_staging', '.htaccess', 'index.html'));
+        $this->clear_directory($cache_dir, array('sessions', 'backups', 'update_staging', '.htaccess', 'index.html', 'admin_ui_style.json'));
 
         $opcache = false;
         if (function_exists('opcache_reset')) {
@@ -631,6 +644,67 @@ class System_updater
         return array(
             'ok'      => true,
             'message' => 'Update finalized! Caches cleared' . ($opcache ? ', OPcache reset' : '') . ', and health check passed.',
+        );
+    }
+
+    /**
+     * One-click update: preflight -> backup -> apply -> migrate -> finalize.
+     *
+     * @return array
+     */
+    public function run_full_update()
+    {
+        $preflight = $this->preflight_check();
+        if (empty($preflight['ready'])) {
+            return array('ok' => false, 'message' => 'Server readiness check failed. Fix the highlighted issues before updating.');
+        }
+
+        if (!file_exists($this->staging_root . 'state.json')) {
+            return array('ok' => false, 'message' => 'No update package staged. Upload a ZIP or fetch from URL in Step 1 first.');
+        }
+
+        $log    = array();
+        $backup = $this->create_backup();
+        if (empty($backup['ok'])) {
+            return array('ok' => false, 'message' => 'Backup failed (update aborted, no files changed): ' . $backup['message']);
+        }
+        $backup_id = isset($backup['backup']['id']) ? $backup['backup']['id'] : '';
+        $log[]     = $backup['message'];
+
+        $apply = $this->apply_update();
+        if (empty($apply['ok'])) {
+            return array(
+                'ok'        => false,
+                'backup_id' => $backup_id,
+                'message'   => $apply['message'] . ($backup_id ? ' Use Rollback (' . $backup_id . ') to restore.' : ''),
+            );
+        }
+        $log[] = $apply['message'];
+
+        $migrate = $this->run_migrations();
+        if (empty($migrate['ok'])) {
+            return array(
+                'ok'        => false,
+                'backup_id' => $backup_id,
+                'message'   => $migrate['message'] . ($backup_id ? ' Use Rollback (' . $backup_id . ') to restore.' : ''),
+            );
+        }
+        $log[] = $migrate['message'];
+
+        $final = $this->finalize();
+        if (empty($final['ok'])) {
+            return array(
+                'ok'        => false,
+                'backup_id' => $backup_id,
+                'message'   => $final['message'],
+            );
+        }
+        $log[] = $final['message'];
+
+        return array(
+            'ok'       => true,
+            'message'  => implode(' | ', $log),
+            'warnings' => isset($migrate['warnings']) ? $migrate['warnings'] : array(),
         );
     }
 
