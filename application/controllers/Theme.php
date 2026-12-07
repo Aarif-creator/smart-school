@@ -22,12 +22,12 @@ class Theme extends CI_Controller
 
         // Compute relative luminance to prevent white-on-white hover text when theme_color is light/white
         $luminance = $this->get_hex_luminance($theme_color);
-        if ($luminance > 0.65) {
+        if ($luminance > 0.55) {
             $hover_color    = '#3c8dbc';
             $contrast_color = '#1f2937';
         } else {
             $hover_color    = $theme_color;
-            $contrast_color = ($this->get_hex_luminance($theme_font_color) > 0.65) ? '#ffffff' : $theme_font_color;
+            $contrast_color = ($this->get_hex_luminance($theme_font_color) > 0.55) ? '#ffffff' : $theme_font_color;
         }
 
         echo "
@@ -40,9 +40,9 @@ class Theme extends CI_Controller
                 --custom-hover-theme: {$hover_color};
                 --bs-primary-contrast: {$contrast_color};
             }
-            .btn-default:hover,
-            .btn-default:active,
-            .btn-default.hover {
+            body .btn-default:hover,
+            body .btn-default:active,
+            body .btn-default.hover {
                 color: var(--bs-primary-contrast) !important;
             }
         ";

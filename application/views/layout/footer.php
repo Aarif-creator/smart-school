@@ -102,17 +102,26 @@ $feesinbackdate = $this->customlib->getfeesinbackdate();
 
         // Add selected theme if valid
         if (themes.includes(theme)) {
-            const root = document.documentElement;        
+            const root = document.documentElement;
+            const hex = (theme || '').replace('#', '');
+            let lum = 0;
+            if (hex.length === 6) {
+                const r = parseInt(hex.substr(0, 2), 16) / 255;
+                const g = parseInt(hex.substr(2, 2), 16) / 255;
+                const b = parseInt(hex.substr(4, 2), 16) / 255;
+                lum = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+            }
+            const isLight = lum > 0.55;
+            const hoverColor = isLight ? '#3c8dbc' : theme;
+            const contrastColor = isLight ? '#1f2937' : '#ffffff';
 
             root.style.setProperty('--bs-primary', theme);
             root.style.setProperty('--bs-btn-border-color', theme);
-            root.style.setProperty('--bs-primary-hover', theme);
-            root.style.setProperty('--bs-hover-color', theme);
+            root.style.setProperty('--bs-primary-hover', hoverColor);
+            root.style.setProperty('--bs-hover-color', hoverColor);
             root.style.setProperty('--bs-alert-bg', theme);
-            root.style.setProperty('--custom-hover-theme', theme);
-            root.style.setProperty('--bs-primary-contrast', '#fff');
-     
-         
+            root.style.setProperty('--custom-hover-theme', hoverColor);
+            root.style.setProperty('--bs-primary-contrast', contrastColor);
         } else {
             console.warn(`Theme "${theme}" is not recognized.`);
         }
@@ -334,7 +343,7 @@ pdfMake.fonts = jsonData;
 <link rel="stylesheet" type="text/css" href="<?php echo base_url(); ?>backend/dist/datatables/2.2.2/ss.custom.css">
 <script type="text/javascript" src="<?php echo base_url(); ?>backend/dist/datatables/2.2.2/buttons.print.min.js"></script>
 <script type="text/javascript" src="<?php echo base_url(); ?>backend/dist/datatables/2.2.2/buttons.colVis.min.js" ></script>
-<script type="text/javascript" src="<?php echo base_url(); ?>backend/dist/datatables/2.2.2/ss.custom.js" ></script>
+<script type="text/javascript" src="<?php echo base_url(); ?>backend/dist/datatables/2.2.2/ss.custom.js?v=731" ></script>
  <script type="text/javascript">
         $(document).ready(function () {
             // Function to adjust position

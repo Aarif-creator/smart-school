@@ -1050,6 +1050,9 @@ function emptyDatatable(_selector, dataSrc = "data") {
   });
 }
 
+if (typeof DataTable !== 'undefined' && DataTable.ext) {
+  DataTable.ext.errMode = 'none';
+}
 if (typeof $.fn !== 'undefined' && $.fn.dataTable) {
   $.fn.dataTable.ext.errMode = 'none';
   $(document).on('error.dt', function (e, settings, techNote, message) {

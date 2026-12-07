@@ -7,7 +7,7 @@
         <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport">
         <meta http-equiv="Cache-control" content="no-cache">
         <meta name="theme-color" content="#424242" />
-		<link rel="stylesheet" href="<?php echo base_url('theme.css'); ?>">
+		<link rel="stylesheet" href="<?php echo base_url('theme.css?v=731'); ?>">
 		 <script>
         // === Load PHP theme settings safely ===
         const rawThemeSettings = <?php echo json_encode($this->customlib->getCurrentThemeSetting() ?? new stdClass()); ?>;
