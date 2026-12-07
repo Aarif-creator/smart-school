@@ -52,10 +52,21 @@ class Auth
         }
     }
 
+    /**
+     * Prevent reverse proxies (e.g. Varnish) and browsers from caching auth pages or redirects.
+     */
+    public function set_nocache_headers()
+    {
+        $this->CI->output->set_header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
+        $this->CI->output->set_header('Cache-Control: post-check=0, pre-check=0', false);
+        $this->CI->output->set_header('Pragma: no-cache');
+    }
+
     public function is_logged_in($default_redirect = false)
     {
         $admin = $this->CI->session->userdata('admin');
         if (!$admin) {
+            $this->set_nocache_headers();
             $_SESSION['redirect_to'] = current_url();
             redirect('site/login');
             return false;
@@ -67,6 +78,7 @@ class Auth
                 }
                 return true;
             } else {
+                $this->set_nocache_headers();
                 $_SESSION['redirect_to'] = current_url();
                 $this->logout();
                 redirect('site/login');

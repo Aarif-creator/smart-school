@@ -46,6 +46,7 @@ class Site extends Public_Controller
 
     public function login()
     {
+        $this->auth->set_nocache_headers();
         $app_name = $this->setting_model->get();
         $app_name = $app_name[0]['name'];
 
@@ -175,8 +176,10 @@ class Site extends Public_Controller
                     $role_name = json_decode($role)->name;
                     $this->customlib->setUserLog($this->input->post('username'), $role_name);
 
-                    if (isset($_SESSION['redirect_to'])) {
-                        redirect($_SESSION['redirect_to']);
+                    if (!empty($_SESSION['redirect_to'])) {
+                        $redirect_to = $_SESSION['redirect_to'];
+                        unset($_SESSION['redirect_to']);
+                        redirect($redirect_to);
                     } else {
                         redirect('admin/admin/dashboard');
                     }
