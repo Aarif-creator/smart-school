@@ -111,13 +111,17 @@
 </ul>
 
 <script type="text/javascript">
-    $('.verticalmenu').click(function(event) {
-        event.stopPropagation();
-    });
+    $(function() {
+        $('.verticalmenu').click(function(event) {
+            event.stopPropagation();
+        });
 
-    $(".mCustomScrollbar").mCustomScrollbar({
-        scrollInertia: 1000,
-        mouseWheelPixels: 170,
-        autoDraggerLength: false,
+        if ($.fn.mCustomScrollbar) {
+            $(".mCustomScrollbar").mCustomScrollbar({
+                scrollInertia: 1000,
+                mouseWheelPixels: 170,
+                autoDraggerLength: false,
+            });
+        }
     });
 </script>

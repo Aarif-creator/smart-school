@@ -287,7 +287,11 @@ class Auth
 
         $data = json_decode($raw, true);
         if (is_array($data) && !empty($data['ok']) && $http >= 200 && $http < 300) {
-            return array('ok' => true, 'message' => isset($data['message']) ? $data['message'] : 'Purchase verified.');
+            return array(
+                'ok'      => true,
+                'message' => isset($data['message']) ? $data['message'] : 'Purchase verified.',
+                'data'    => $data,
+            );
         }
 
         $msg = (is_array($data) && !empty($data['message'])) ? $data['message'] : 'Invalid purchase code.';

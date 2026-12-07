@@ -7,6 +7,7 @@ class MY_Controller extends CI_Controller
 {
 
     protected $langs = array();
+    protected $data  = array();
 
     /**
      * Map of lowercase model property names to exact-cased model names for on-demand lazy loading.

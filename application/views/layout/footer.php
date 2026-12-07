@@ -268,9 +268,11 @@ window.addEventListener('DOMContentLoaded', () => {
 </script>
 <script type="text/javascript">
     $(document).ready(function () {
-        $(".studentsidebar").mCustomScrollbar({
-            theme: "minimal"
-        });
+        if ($.fn.mCustomScrollbar) {
+            $(".studentsidebar").mCustomScrollbar({
+                theme: "minimal"
+            });
+        }
 
         $('.studentsideclose, .overlay').on('click', function () {
             $('.studentsidebar').removeClass('active');
@@ -539,7 +541,7 @@ if ($this->session->flashdata('success_msg')) {
 </div>
 
 
-<?php  if (($this->module_lib->hasModule('multi_branch') && $this->module_lib->hasActive('multi_branch')) || $this->db->multi_branch)  { ?>
+<?php  if (($this->module_lib->hasModule('multi_branch') && $this->module_lib->hasActive('multi_branch')) || !empty($this->db->multi_branch))  { ?>
 <?php $this->load->view('layout/multi_branch');?>
 <?php } ?>
 

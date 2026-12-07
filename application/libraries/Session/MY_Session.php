@@ -12,7 +12,7 @@ class MY_Session extends CI_Session
     public function __construct(array $params = array())
     {
         $uri = isset($_SERVER['REQUEST_URI']) ? $_SERVER['REQUEST_URI'] : '';
-        if (preg_match('/\.(css|js|png|jpe?g|gif|ico|svg|woff2?|ttf|eot|map)(\?.*)?$/i', $uri)) {
+        if (preg_match('/\.(css|js|png|jpe?g|gif|webp|avif|bmp|ico|svg|woff2?|ttf|eot|map)(\?.*)?$/i', $uri)) {
             if (!isset($_SESSION)) {
                 $_SESSION = array();
             }

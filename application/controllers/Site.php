@@ -179,8 +179,10 @@ class Site extends Public_Controller
                     if (!empty($_SESSION['redirect_to'])) {
                         $redirect_to = $_SESSION['redirect_to'];
                         unset($_SESSION['redirect_to']);
+                        session_write_close();
                         redirect($redirect_to);
                     } else {
+                        session_write_close();
                         redirect('admin/admin/dashboard');
                     }
 

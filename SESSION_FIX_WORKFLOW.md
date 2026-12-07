@@ -24,8 +24,8 @@ After installing Smart School v7.3 via the browser installer and logging into th
    - Because CodeIgniter autoloads `session`, both `theme.css` and the missing `all.min.css` 404 saw no `ci_session` cookie, started a **new empty session**, and returned `Set-Cookie: ci_session=<empty_id>` — **overwriting the user's logged-in `ci_session` cookie on every single admin page load**.
 
 ## Changes Made
-1. **`application/libraries/MY_Session.php`**
-   - Subclasses `CI_Session` to skip starting a PHP session (and emitting `Set-Cookie`) on static asset extensions (`.css`, `.js`, images, fonts, `.map`), preventing `theme.css` / `fronttheme.css` or any static-asset request from overwriting `ci_session`.
+1. **`application/libraries/Session/MY_Session.php`**
+   - Subclasses `CI_Session` (placed in `application/libraries/Session/` because CodeIgniter 3's `CI_Loader::_ci_load_stock_library()` loads `Session` from the `Session/` subdirectory) to skip starting a PHP session (and emitting `Set-Cookie`) on static asset extensions (`.css`, `.js`, images, fonts, `.map`), preventing `theme.css` / `fronttheme.css` or any static-asset request from overwriting `ci_session`.
 2. **`application/views/layout/header.php`**
    - Removed the missing `backend/dist/css/all.min.css` `<link>` tag that was triggering a 404 → `welcome/show_404` → `site/userlogin` redirect on every admin page.
 3. **`.htaccess`**
@@ -41,8 +41,18 @@ After installing Smart School v7.3 via the browser installer and logging into th
    - Ignored `application/cache/sessions/ci_session*` and `sess_*` files so live session data is never committed to Git.
 7. **`application/libraries/Auth.php`, `application/core/MY_Controller.php`, `application/controllers/Site.php`**
    - Added `Auth::set_nocache_headers()` sending `Cache-Control: no-store, no-cache, must-revalidate, max-age=0` and `Pragma: no-cache` on `Admin_Controller`, `Auth::is_logged_in()` redirects, and `Site::login()`.
-   - Cleared `$_SESSION['redirect_to']` after redirecting in `Site::login()`.
+   - Cleared `$_SESSION['redirect_to']` after redirecting in `Site::login()` and called `session_write_close()` before post-login redirects so the session file is flushed before the browser follows the `302`.
+   - Declared `protected $data = array();` on `MY_Controller` to prevent PHP 8.x `Indirect modification of overloaded property ...::$data` notices.
+8. **`application/views/layout/header.php`, `application/views/layout/footer.php`, `application/views/layout/top_sidemenu.php`**
+   - Guarded `$this->db->multi_branch` with `!empty($this->db->multi_branch)` in `header.php` and `footer.php` to avoid PHP 8.x `Undefined property: CI_DB_mysqli_driver::$multi_branch` warnings.
+   - Deferred `mCustomScrollbar()` initialization in `top_sidemenu.php` to `$(function() { ... })` with `if ($.fn.mCustomScrollbar)` guards in `top_sidemenu.php` and `footer.php` so scripts in `header` never run before `footer.php` loads the plugin.
+
+## Next / Follow-up Items
+- Investigate `DataTables warning: table id=DataTables_Table_0 - Ajax error` (`https://datatables.net/tn/7`).
+- Fix button hover styling where hovered buttons turn white text on white background.
+- Continue work on the **AI Addon**.
 
 ## Deployment Notes (Cloudways / VPS)
 - After pulling/deploying to the VPS, make sure `application/cache/sessions` is writable by the web server (`chmod -R 755 application/cache`).
 - If Cloudways **Varnish** is enabled for the app, purge Varnish cache once after deploying (or add a Varnish exclusion rule for `/site/*` and `/admin/*` or cookie `ci_session` if needed).
+- If deploying to a server where the database is already imported (skipping the web installer) and `application/controllers/install` is removed, ensure `$config['installed'] = true;` in `application/config/config.php` and configure your DB credentials in `application/config/database.php`. Leaving `$config['installed'] = false;` after deleting `application/controllers/install` causes an infinite redirect loop (`ERR_TOO_MANY_REDIRECTS`) between `/install/start` and `welcome/show_404` → `page/404-page` (or `site/userlogin`).

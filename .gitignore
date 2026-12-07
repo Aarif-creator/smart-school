@@ -1,2 +1,4 @@
 application/cache/sessions/ci_session*
 application/cache/sessions/sess_*
+application/cache/backups/*
+application/cache/update_staging/*

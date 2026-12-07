@@ -238,7 +238,7 @@
 	
                                     <?php                                      
 									if ($this->rbac->hasPrivilege('multi_branch_switch_branch', 'can_view')) {								
-                                        if (($this->module_lib->hasModule('multi_branch') && $this->module_lib->hasActive('multi_branch')) || $this->db->multi_branch) { ?>
+                                        if (($this->module_lib->hasModule('multi_branch') && $this->module_lib->hasActive('multi_branch')) || !empty($this->db->multi_branch)) { ?>
                                     
                                             <li class="cal15" data-placement="bottom" data-toggle="tooltip" title="<?php echo $this->lang->line('switch_branch'); ?>"><a href="#" data-toggle="modal" data-target="#multiBranchSwitchModal"><i class="fa fa-exchange" aria-hidden="true"></i></a></li>
                                     

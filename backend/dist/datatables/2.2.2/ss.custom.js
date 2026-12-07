@@ -1044,8 +1044,17 @@ function emptyDatatable(_selector, dataSrc = "data") {
     },
     info: true,
     ajax: {
-      url: base_url + 'backend/json-files/datatable_empty.json',
+      url: (typeof base_url !== 'undefined' ? base_url : (typeof baseurl !== 'undefined' ? baseurl : '')) + 'backend/json-files/datatable_empty.json',
       dataSrc: dataSrc
+    }
+  });
+}
+
+if (typeof $.fn !== 'undefined' && $.fn.dataTable) {
+  $.fn.dataTable.ext.errMode = 'none';
+  $(document).on('error.dt', function (e, settings, techNote, message) {
+    if (window.console && console.warn) {
+      console.warn('DataTables notice:', message);
     }
   });
 }
