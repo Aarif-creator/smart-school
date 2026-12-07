@@ -118,7 +118,6 @@
     $this->load->view('layout/theme');
     ?>
         <link rel="stylesheet" href="<?php echo base_url(); ?>backend/dist/css/ss-print.css">
-		<link rel="stylesheet" href="<?php echo base_url(); ?>backend/dist/css/all.min.css">
         <link rel="stylesheet" href="<?php echo base_url(); ?>backend/dist/css/font-awesome.min.css">
         <link rel="stylesheet" href="<?php echo base_url(); ?>backend/dist/css/ionicons.min.css">
         <link rel="stylesheet" href="<?php echo base_url(); ?>backend/plugins/iCheck/flat/blue.css">

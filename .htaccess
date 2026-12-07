@@ -1,6 +1,8 @@
 <IfModule mod_rewrite.c>
 RewriteEngine On
+RewriteRule (^|/)(theme|fronttheme)\.css$ index.php?/$2.css [L,NC]
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_URI} !\.(css|js|png|jpe?g|gif|ico|svg|woff2?|ttf|eot|map)$ [NC]
 RewriteRule ^(.*)$ index.php?/$1 [L]
 </IfModule>

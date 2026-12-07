@@ -18,18 +18,28 @@ After installing Smart School v7.3 via the browser installer and logging into th
    - Reverse-proxy caches (like Cloudways **Varnish**) can cache `302` redirects to `site/login` or authenticated pages if `Cache-Control: no-store, no-cache, must-revalidate, max-age=0` is not sent.
 5. **Lingering `$_SESSION['redirect_to']`** in `application/controllers/Site.php`:
    - `$_SESSION['redirect_to']` was never unset after redirecting post-login.
+6. **Static `.css` requests overwriting `ci_session` cookie (the primary Cloudways / Nginx trigger)**:
+   - On Nginx + Apache stacks (like Cloudways), Nginx strips `Cookie` headers on static file extensions (`.css`, `.js`, images, fonts).
+   - Every admin page loads `theme.css` (a dynamic CodeIgniter route `theme/css`) and `backend/dist/css/all.min.css` (a missing file that fell through `.htaccess` to `welcome/show_404`).
+   - Because CodeIgniter autoloads `session`, both `theme.css` and the missing `all.min.css` 404 saw no `ci_session` cookie, started a **new empty session**, and returned `Set-Cookie: ci_session=<empty_id>` — **overwriting the user's logged-in `ci_session` cookie on every single admin page load**.
 
 ## Changes Made
-1. **`application/config/config.php`**
+1. **`application/libraries/MY_Session.php`**
+   - Subclasses `CI_Session` to skip starting a PHP session (and emitting `Set-Cookie`) on static asset extensions (`.css`, `.js`, images, fonts, `.map`), preventing `theme.css` / `fronttheme.css` or any static-asset request from overwriting `ci_session`.
+2. **`application/views/layout/header.php`**
+   - Removed the missing `backend/dist/css/all.min.css` `<link>` tag that was triggering a 404 → `welcome/show_404` → `site/userlogin` redirect on every admin page.
+3. **`.htaccess`**
+   - Kept `theme.css` and `fronttheme.css` routed to `index.php`, while excluding other missing static asset extensions from rewriting to `index.php` so they return a clean 404 without booting PHP.
+4. **`application/config/config.php`**
    - Kept `$config['base_url'] = '';` and `$config['cookie_domain'] = '';` so the application works dynamically on **any domain**.
    - Updated `$config['sess_save_path']` to use `APPPATH . 'cache/sessions'` (auto-created if missing, with safe fallback to `sys_get_temp_dir()`).
    - Changed `$config['sess_regenerate_destroy']` from `TRUE` to `FALSE`.
    - Aligned `$config['cookie_secure']` with `is_https()` so cookie security matches proxy/HTTPS detection consistently.
-2. **`application/cache/sessions/.htaccess` & `application/cache/sessions/index.html`**
+5. **`application/cache/sessions/.htaccess` & `application/cache/sessions/index.html`**
    - Added directory protection (`Require all denied` / `Deny from all`) so session files cannot be accessed over HTTP.
-3. **`.gitignore`**
+6. **`.gitignore`**
    - Ignored `application/cache/sessions/ci_session*` and `sess_*` files so live session data is never committed to Git.
-4. **`application/libraries/Auth.php`, `application/core/MY_Controller.php`, `application/controllers/Site.php`**
+7. **`application/libraries/Auth.php`, `application/core/MY_Controller.php`, `application/controllers/Site.php`**
    - Added `Auth::set_nocache_headers()` sending `Cache-Control: no-store, no-cache, must-revalidate, max-age=0` and `Pragma: no-cache` on `Admin_Controller`, `Auth::is_logged_in()` redirects, and `Site::login()`.
    - Cleared `$_SESSION['redirect_to']` after redirecting in `Site::login()`.
 
