@@ -8,9 +8,6 @@
         <meta http-equiv="Cache-control" content="no-cache">
         <meta name="theme-color" content="#424242" />
 		<link rel="stylesheet" href="<?php echo base_url('theme.css?v=731'); ?>">
-<?php if ($this->customlib->getAdminUiStyle() === 'modern'): ?>
-		<link rel="stylesheet" href="<?php echo base_url('backend/dist/css/modern-admin.css?v=731'); ?>">
-<?php endif; ?>
 		 <script>
         // === Load PHP theme settings safely ===
         const rawThemeSettings = <?php echo json_encode($this->customlib->getCurrentThemeSetting() ?? new stdClass()); ?>;
@@ -170,6 +167,9 @@
 			text-orientation: mixed;
 		}
   </style>
+<?php if ($this->customlib->getAdminUiStyle() === 'modern'): ?>
+  <link rel="stylesheet" href="<?php echo base_url('backend/dist/css/modern-admin.css?v=732'); ?>">
+<?php endif; ?>
     </head>
 	
     <body class="hold-transition skin-blue sidebar-mini<?php echo ($this->customlib->getAdminUiStyle() === 'modern') ? ' ss-modern-ui' : ''; ?>">		

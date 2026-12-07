@@ -37,7 +37,7 @@ $changelog     = isset($verified_data['changelog']) ? $verified_data['changelog'
                                         <div class="form-group">
                                             <label>Purchase Code (optional for local ZIP)</label>
                                             <div class="input-group">
-                                                <input type="text" class="form-control" id="input-purchase-code" placeholder="Enter purchase code (e.g. AARIFCODEMEONLINE)" value="<?php echo $is_verified ? html_escape($verified['code_hint']) : ''; ?>">
+                                                <input type="text" class="form-control" id="input-purchase-code" placeholder="Enter purchase code" value="<?php echo $is_verified ? html_escape($verified['code_hint']) : ''; ?>">
                                                 <span class="input-group-btn">
                                                     <button type="button" class="btn btn-primary" id="btn-verify-license">Verify</button>
                                                 </span>
