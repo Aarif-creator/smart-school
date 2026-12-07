@@ -864,7 +864,8 @@ class System_updater
 
     protected function resolve_package_root($extract_dir)
     {
-        $entries = array_values(array_diff(scandir($extract_dir), array('.', '..')));
+        $ignored = array('.', '..', '__MACOSX', '.DS_Store', 'Thumbs.db');
+        $entries = array_values(array_diff(scandir($extract_dir), $ignored));
         if (count($entries) === 1 && is_dir($extract_dir . $entries[0])) {
             return rtrim($extract_dir . $entries[0], '/') . '/';
         }

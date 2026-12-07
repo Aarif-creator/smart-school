@@ -1053,7 +1053,7 @@ class Customlib
     public function getAppVersion()
     {
         //Build: 260110
-        $appVersion = "7.2.0";
+        $appVersion = "7.3.0";
         return $appVersion;
     }
 
