@@ -188,7 +188,7 @@ if ($this->customlib->getRTL() != "") {
 $ss_ui_style = $this->customlib->getAdminUiStyle();
 $ss_ui_class = ($ss_ui_style === 'vuexy') ? ' ss-vuexy-ui' : (($ss_ui_style === 'modern') ? ' ss-modern-ui' : '');
 if ($ss_ui_style === 'vuexy'): ?>
-  <link rel="stylesheet" href="<?php echo base_url('backend/dist/css/vuexy-admin.css?v=739'); ?>">
+  <link rel="stylesheet" href="<?php echo base_url('backend/dist/css/vuexy-admin.css?v=740'); ?>">
 <?php elseif ($ss_ui_style === 'modern'): ?>
   <link rel="stylesheet" href="<?php echo base_url('backend/dist/css/modern-admin.css?v=734'); ?>">
 <?php endif; ?>

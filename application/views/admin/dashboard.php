@@ -289,7 +289,11 @@ if (($this->module_lib->hasActive('fees_collection')) || ($this->module_lib->has
                             </div>
                             <div class="box-body">
                                 <div class="chart">
-                                  <canvas id="barChart" height="103"></canvas>
+                                  <?php if ($this->customlib->getAdminUiStyle() === 'vuexy'): ?>
+                                    <div id="vx-barChart" style="min-height:280px;"></div>
+                                  <?php else: ?>
+                                    <canvas id="barChart" height="103"></canvas>
+                                  <?php endif; ?>
                                 </div>
                             </div>
                         </div>
@@ -306,7 +310,11 @@ if ($this->module_lib->hasActive('income')) {
                             <div class="box-header with-border"><h3 class="box-title"><?php echo $this->lang->line('income') . " - " . $this->lang->line(strtolower(date('F'))) . " " . date('Y');  ?></h3></div>
                             <div class="box-body">
                                 <div class="chart-responsive">
-                                    <canvas id="doughnut-chart" class="pb20" height="150"></canvas>
+                                    <?php if ($this->customlib->getAdminUiStyle() === 'vuexy'): ?>
+                                      <div id="vx-doughnut-chart" style="min-height:280px;"></div>
+                                    <?php else: ?>
+                                      <canvas id="doughnut-chart" class="pb20" height="150"></canvas>
+                                    <?php endif; ?>
                                 </div>
                             </div>
                         </div><!--./col-md-6-->
@@ -334,7 +342,11 @@ if (($this->module_lib->hasActive('fees_collection')) || ($this->module_lib->has
                             </div>
                             <div class="box-body">
                                 <div class="chart">
-                                      <canvas id="lineChart" height="103"></canvas>
+                                      <?php if ($this->customlib->getAdminUiStyle() === 'vuexy'): ?>
+                                        <div id="vx-lineChart" style="min-height:280px;"></div>
+                                      <?php else: ?>
+                                        <canvas id="lineChart" height="103"></canvas>
+                                      <?php endif; ?>
                                 </div>
                             </div>
                         </div>
@@ -352,7 +364,11 @@ if ($this->module_lib->hasActive('expense')) {
                             </div><!--./info-box-->
                             <div class="box-body">
                                 <div class="chart-responsive">
-                                    <canvas id="doughnut-chart1" class="pb20" height="150"></canvas>
+                                    <?php if ($this->customlib->getAdminUiStyle() === 'vuexy'): ?>
+                                      <div id="vx-doughnut-chart1" style="min-height:280px;"></div>
+                                    <?php else: ?>
+                                      <canvas id="doughnut-chart1" class="pb20" height="150"></canvas>
+                                    <?php endif; ?>
                                 </div>
                             </div>
                         </div>
@@ -852,8 +868,104 @@ $(document).ready(function () {
     }
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.5.0/Chart.min.js"></script>
+<?php if ($this->customlib->getAdminUiStyle() === 'vuexy'): ?>
+<link rel="stylesheet" href="<?php echo base_url('backend/plugins/apex-charts/apex-charts.css'); ?>">
+<script src="<?php echo base_url('backend/plugins/apex-charts/apexcharts.js'); ?>"></script>
 <script type="text/javascript">
- <?php if ($this->rbac->hasPrivilege('income_donut_graph', 'can_view') && ($this->module_lib->hasActive('income'))) {
+document.addEventListener('DOMContentLoaded', function() {
+    if (typeof ApexCharts === 'undefined') return;
+    var isDark = document.body.classList.contains('dark');
+    var textMuted = isDark ? '#9a97b0' : '#6d6b77';
+    var borderColor = isDark ? '#44485e' : '#e6e6e8';
+    var vxColors = ['#7367f0', '#00bad1', '#28c76f', '#ff9f43', '#ea5455', '#a8aaae'];
+
+    <?php if ($this->rbac->hasPrivilege('fees_collection_and_expense_monthly_chart', 'can_view') && (($this->module_lib->hasActive('fees_collection')) || ($this->module_lib->hasActive('expense')))): ?>
+    var barEl = document.getElementById('vx-barChart');
+    if (barEl) {
+        new ApexCharts(barEl, {
+            chart: { type: 'bar', height: 290, toolbar: { show: false }, fontFamily: 'Public Sans, sans-serif' },
+            series: [
+                <?php if ($this->module_lib->hasActive('income')): ?>{ name: 'Collection', data: <?php echo json_encode(array_map('floatval', $days_collection ?? [])); ?> },<?php endif; ?>
+                <?php if ($this->module_lib->hasActive('expense')): ?>{ name: 'Expense', data: <?php echo json_encode(array_map('floatval', $days_expense ?? [])); ?> }<?php endif; ?>
+            ],
+            colors: ['#7367f0', '#ea5455'],
+            plotOptions: { bar: { borderRadius: 6, columnWidth: '48%' } },
+            dataLabels: { enabled: false },
+            xaxis: { categories: <?php echo json_encode($current_month_days ?? []); ?>, labels: { style: { colors: textMuted, fontSize: '11px' } }, axisBorder: { show: false }, axisTicks: { show: false } },
+            yaxis: { labels: { style: { colors: textMuted, fontSize: '11px' } } },
+            grid: { borderColor: borderColor, strokeDashArray: 4 },
+            legend: { position: 'top', horizontalAlign: 'left', labels: { colors: textMuted } },
+            theme: { mode: isDark ? 'dark' : 'light' }
+        }).render();
+    }
+    <?php endif; ?>
+
+    <?php if ($this->rbac->hasPrivilege('fees_collection_and_expense_yearly_chart', 'can_view') && (($this->module_lib->hasActive('fees_collection')) || ($this->module_lib->hasActive('expense')))): ?>
+    var lineEl = document.getElementById('vx-lineChart');
+    if (lineEl) {
+        new ApexCharts(lineEl, {
+            chart: { type: 'area', height: 290, toolbar: { show: false }, fontFamily: 'Public Sans, sans-serif' },
+            series: [
+                <?php if ($this->module_lib->hasActive('income')): ?>{ name: 'Collection', data: <?php echo json_encode(array_map('floatval', $yearly_collection ?? [])); ?> },<?php endif; ?>
+                <?php if ($this->module_lib->hasActive('expense')): ?>{ name: 'Expense', data: <?php echo json_encode(array_map('floatval', $yearly_expense ?? [])); ?> }<?php endif; ?>
+            ],
+            colors: ['#28c76f', '#ff9f43'],
+            stroke: { curve: 'smooth', width: 2.5 },
+            fill: { type: 'gradient', gradient: { shadeIntensity: 0.9, opacityFrom: 0.35, opacityTo: 0.04 } },
+            dataLabels: { enabled: false },
+            xaxis: { categories: <?php echo json_encode($total_month ?? []); ?>, labels: { style: { colors: textMuted, fontSize: '11px' } }, axisBorder: { show: false }, axisTicks: { show: false } },
+            yaxis: { labels: { style: { colors: textMuted, fontSize: '11px' } } },
+            grid: { borderColor: borderColor, strokeDashArray: 4 },
+            legend: { position: 'top', horizontalAlign: 'left', labels: { colors: textMuted } },
+            theme: { mode: isDark ? 'dark' : 'light' }
+        }).render();
+    }
+    <?php endif; ?>
+
+    <?php if ($this->rbac->hasPrivilege('income_donut_graph', 'can_view') && $this->module_lib->hasActive('income')): ?>
+    var incEl = document.getElementById('vx-doughnut-chart');
+    if (incEl) {
+        var incLabels = <?php echo json_encode(array_map(function($v){ return $v['income_category']; }, $incomegraph ?? [])); ?>;
+        var incData   = <?php echo json_encode(array_map(function($v){ return (float) $v['total']; }, $incomegraph ?? [])); ?>;
+        if (!incData.length) { incLabels = ['No Data']; incData = [1]; }
+        new ApexCharts(incEl, {
+            chart: { type: 'donut', height: 290, fontFamily: 'Public Sans, sans-serif' },
+            labels: incLabels,
+            series: incData,
+            colors: vxColors,
+            plotOptions: { pie: { donut: { size: '70%', labels: { show: true, total: { show: true, label: 'Income', color: textMuted } } } } },
+            dataLabels: { enabled: false },
+            stroke: { width: 0 },
+            legend: { position: 'bottom', labels: { colors: textMuted } },
+            theme: { mode: isDark ? 'dark' : 'light' }
+        }).render();
+    }
+    <?php endif; ?>
+
+    <?php if ($this->rbac->hasPrivilege('expense_donut_graph', 'can_view') && $this->module_lib->hasActive('expense')): ?>
+    var expEl = document.getElementById('vx-doughnut-chart1');
+    if (expEl) {
+        var expLabels = <?php echo json_encode(array_map(function($v){ return $v['exp_category']; }, $expensegraph ?? [])); ?>;
+        var expData   = <?php echo json_encode(array_map(function($v){ return (float) $v['total']; }, $expensegraph ?? [])); ?>;
+        if (!expData.length) { expLabels = ['No Data']; expData = [1]; }
+        new ApexCharts(expEl, {
+            chart: { type: 'donut', height: 290, fontFamily: 'Public Sans, sans-serif' },
+            labels: expLabels,
+            series: expData,
+            colors: ['#ea5455', '#ff9f43', '#7367f0', '#00bad1', '#28c76f', '#a8aaae'],
+            plotOptions: { pie: { donut: { size: '70%', labels: { show: true, total: { show: true, label: 'Expense', color: textMuted } } } } },
+            dataLabels: { enabled: false },
+            stroke: { width: 0 },
+            legend: { position: 'bottom', labels: { colors: textMuted } },
+            theme: { mode: isDark ? 'dark' : 'light' }
+        }).render();
+    }
+    <?php endif; ?>
+});
+</script>
+<?php endif; ?>
+<script type="text/javascript">
+ <?php if ($this->customlib->getAdminUiStyle() !== 'vuexy' && $this->rbac->hasPrivilege('income_donut_graph', 'can_view') && ($this->module_lib->hasActive('income'))) {
     ?>
     new Chart(document.getElementById("doughnut-chart"), {
     type: 'doughnut',
@@ -893,7 +1005,7 @@ if ($s == 8) {
             }
     });
    <?php
-}if (($this->rbac->hasPrivilege('expense_donut_graph', 'can_view')) && ($this->module_lib->hasActive('expense'))) {
+}if ($this->customlib->getAdminUiStyle() !== 'vuexy' && ($this->rbac->hasPrivilege('expense_donut_graph', 'can_view')) && ($this->module_lib->hasActive('expense'))) {
     ?>
     new Chart(document.getElementById("doughnut-chart1"), {
     type: 'doughnut',
@@ -932,7 +1044,7 @@ if ($ss == 8) {
     });
 <?php
 }
-if (($this->module_lib->hasActive('fees_collection')) || ($this->module_lib->hasActive('expense')) || ($this->module_lib->hasActive('income'))) {
+if ($this->customlib->getAdminUiStyle() !== 'vuexy' && (($this->module_lib->hasActive('fees_collection')) || ($this->module_lib->hasActive('expense')) || ($this->module_lib->hasActive('income')))) {
     ?>
         $(function () {
         var areaChartOptions = {
