@@ -185,7 +185,7 @@ if ($this->customlib->getRTL() != "") {
         <script src="<?php echo base_url(); ?>backend/js/studentcourse.js"></script>
         <?php }?>
 <?php if ($this->customlib->getAdminUiStyle() === 'modern'): ?>
-  <link rel="stylesheet" href="<?php echo base_url('backend/dist/css/modern-admin.css?v=733'); ?>">
+  <link rel="stylesheet" href="<?php echo base_url('backend/dist/css/modern-admin.css?v=734'); ?>">
 <?php endif; ?>
     </head>
     <script>
