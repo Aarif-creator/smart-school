@@ -1,3 +1,9 @@
+<?php
+if ($this->customlib->getAdminUiStyle() === 'vex') {
+    $this->load->view('layout/vex/header');
+    return;
+}
+?>
 <!DOCTYPE html>
 <html <?php echo $this->customlib->getRTL(); ?>>
     <head>

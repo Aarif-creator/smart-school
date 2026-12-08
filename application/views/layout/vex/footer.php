@@ -1,0 +1,91 @@
+                </div><!-- /.container-xxl -->
+
+                <footer class="content-footer footer bg-footer-theme">
+                    <div class="container-xxl">
+                        <div class="footer-container d-flex align-items-center justify-content-between py-3 flex-md-row flex-column">
+                            <div class="text-body">
+                                &copy; <?php echo date('Y'); ?> <?php echo html_escape($this->customlib->getAppName()); ?>
+                            </div>
+                        </div>
+                    </div>
+                </footer>
+            </div><!-- /.content-wrapper -->
+        </div><!-- /.layout-page -->
+    </div><!-- /.layout-container -->
+    <div class="layout-overlay layout-menu-toggle"></div>
+</div><!-- /.layout-wrapper -->
+
+<!-- Vex Bootstrap 5 Core JS -->
+<script src="<?php echo base_url('backend/vex/js/bootstrap.js'); ?>"></script>
+<script src="<?php echo base_url('backend/vex/perfect-scrollbar/perfect-scrollbar.js'); ?>"></script>
+<script src="<?php echo base_url('backend/vex/js/menu.js'); ?>"></script>
+<script src="<?php echo base_url('backend/vex/apex-charts/apexcharts.js'); ?>"></script>
+
+<!-- Smart School Core JS & Plugins -->
+<script src="<?php echo base_url('backend/toast-alert/toastr.js'); ?>"></script>
+<script src="<?php echo base_url('backend/plugins/select2/select2.full.min.js'); ?>"></script>
+<script src="<?php echo base_url('backend/dist/js/moment.min.js'); ?>"></script>
+<script src="<?php echo base_url('backend/plugins/datepicker/bootstrap-datepicker.js'); ?>"></script>
+<script src="<?php echo base_url('backend/plugins/daterangepicker/daterangepicker.js'); ?>"></script>
+<script src="<?php echo base_url('backend/js/school-custom.js'); ?>"></script>
+<script src="<?php echo base_url('backend/js/school-admin-custom.js'); ?>"></script>
+<script src="<?php echo base_url('backend/js/sstoast.js'); ?>"></script>
+
+<!-- BS3 -> BS5 Bridge Script (for legacy inner Smart School modules) -->
+<script>
+(function($) {
+    // 1. Initialize Vex vertical menu
+    var menuEl = document.getElementById('layout-menu');
+    if (menuEl && typeof Menu !== 'undefined') {
+        new Menu(menuEl, { orientation: 'vertical' });
+    }
+    document.querySelectorAll('.layout-menu-toggle').forEach(function(el) {
+        el.addEventListener('click', function() {
+            if (window.Helpers && typeof window.Helpers.toggleCollapsed === 'function') {
+                window.Helpers.toggleCollapsed();
+            } else {
+                document.documentElement.classList.toggle('layout-menu-expanded');
+            }
+        });
+    });
+
+    // 2. Bridge BS3 data-toggle/data-dismiss attributes to BS5
+    function bridgeBs3Attributes(root) {
+        $(root).find('[data-toggle="modal"]').each(function() {
+            $(this).attr('data-bs-toggle', 'modal');
+        });
+        $(root).find('[data-dismiss="modal"]').each(function() {
+            $(this).attr('data-bs-dismiss', 'modal');
+        });
+        $(root).find('[data-toggle="tab"]').each(function() {
+            $(this).attr('data-bs-toggle', 'tab');
+        });
+    }
+    bridgeBs3Attributes(document);
+
+    // 3. Bridge jQuery $().modal('show'|'hide') & $().button('loading'|'reset') to BS5
+    if ($.fn && typeof bootstrap !== 'undefined') {
+        $.fn.modal = function(action) {
+            return this.each(function() {
+                var instance = bootstrap.Modal.getOrCreateInstance(this);
+                if (action === 'hide') instance.hide();
+                else instance.show();
+            });
+        };
+        $.fn.button = function(state) {
+            return this.each(function() {
+                var $btn = $(this);
+                if (state === 'loading') {
+                    $btn.data('orig-html', $btn.html()).prop('disabled', true);
+                    if ($btn.data('loading-text')) $btn.html($btn.data('loading-text'));
+                } else if (state === 'reset') {
+                    $btn.prop('disabled', false);
+                    if ($btn.data('orig-html')) $btn.html($btn.data('orig-html'));
+                }
+            });
+        };
+    }
+})(jQuery);
+</script>
+</body>
+</html>

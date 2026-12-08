@@ -1,3 +1,9 @@
+<?php
+if ($this->customlib->getAdminUiStyle() === 'vex') {
+    $this->load->view('layout/vex/footer');
+    return;
+}
+?>
 <footer class="main-footer">
     &copy;  <?php echo date('Y'); ?>
     <?php echo $this->customlib->getAppName(); ?>

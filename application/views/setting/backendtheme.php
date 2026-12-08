@@ -151,7 +151,7 @@
                                     <div class="col-md-12">
                                         <h3 class="template-form-label mt5">Portal UI Design</h3>
                                         <div class="ui-style-grid" role="radiogroup" aria-label="Portal UI Design">
-                                            <button type="button" class="ui-style-card ui-style-btn <?php echo ($current_ui_style === 'vuexy') ? 'active' : ''; ?>" data-style="vuexy">
+                                            <button type="button" class="ui-style-card ui-style-btn <?php echo ($current_ui_style === 'vex') ? 'active' : ''; ?>" data-style="vex">
                                                 <div class="ui-style-thumb">
                                                     <div class="th-side" style="background:#ffffff;border-right:1px solid #e6e6e8;">
                                                         <div class="th-pill" style="background:linear-gradient(270deg,#9e95f5,#7367f0);"></div>
@@ -163,8 +163,8 @@
                                                         <div class="th-card" style="background:#ffffff;box-shadow:0 2px 6px rgba(47,43,61,.12);"></div>
                                                     </div>
                                                 </div>
-                                                <div class="ui-style-title">Vuexy (Default) <span class="ui-style-badge">Active</span></div>
-                                                <div class="ui-style-desc">Public Sans, light sidebar, elevated cards</div>
+                                                <div class="ui-style-title">Vex (Bootstrap 5) <span class="ui-style-badge">Active</span></div>
+                                                <div class="ui-style-desc">Dedicated BS5 shell, ApexCharts &amp; live cards</div>
                                             </button>
 
                                             <button type="button" class="ui-style-card ui-style-btn <?php echo ($current_ui_style === 'modern') ? 'active' : ''; ?>" data-style="modern">

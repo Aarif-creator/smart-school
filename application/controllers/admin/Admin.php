@@ -458,7 +458,8 @@ class Admin extends Admin_Controller
         }
 
         $this->load->view('layout/header', $data);
-        $this->load->view('admin/dashboard', $data);
+        $dashboard_view = ($this->customlib->getAdminUiStyle() === 'vex') ? 'admin/dashboard_vex' : 'admin/dashboard';
+        $this->load->view($dashboard_view, $data);
         $this->load->view('layout/footer', $data);
     }
 	
