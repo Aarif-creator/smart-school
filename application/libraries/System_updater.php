@@ -429,6 +429,8 @@ class System_updater
         }
 
         $extract_dir = $this->staging_root . 'extracted/';
+        // Clear any leftover files from a previous staged package before extracting
+        $this->clear_directory($extract_dir);
         @mkdir($extract_dir, 0755, true);
         if (!$zip->extractTo($extract_dir)) {
             $zip->close();
@@ -624,9 +626,12 @@ class System_updater
             $opcache = @opcache_reset();
         }
 
-        // Health check
+        // Health check (reconnect DB in case backup/copy exceeded MySQL wait_timeout)
         $db_ok = false;
         if (isset($this->CI->db)) {
+            if (method_exists($this->CI->db, 'reconnect')) {
+                @$this->CI->db->reconnect();
+            }
             $q     = @$this->CI->db->query('SELECT 1 AS ok');
             $db_ok = ($q !== false);
         }
@@ -635,9 +640,10 @@ class System_updater
             && file_exists(APPPATH . 'core/MY_Controller.php');
 
         if (!$db_ok || !$core_ok) {
+            $reason = !$db_ok ? 'database connection check failed' : 'core files missing';
             return array(
                 'ok'      => false,
-                'message' => 'Health check failed after update. Use Rollback to restore previous snapshot.',
+                'message' => 'Health check failed after update (' . $reason . '). Use Rollback to restore previous snapshot.',
             );
         }
 
