@@ -1,12 +1,13 @@
 /* ==========================================================================
-   Smart School — Vuexy Admin & Portal Skin
-   Derived from ui mockup (html-version/Bootstrap5) design tokens.
-   Loaded at end of <head> when "Vuexy" is the active Backend Theme.
+   Smart School — Vuexy Admin & Portal Skin (Full Override)
+   Matches Vuexy HTML Bootstrap 5 Vertical Layout, Floating Navbar,
+   Gradient Active Sidebar Pills, Elevated Cards, and Dark/Bordered Modes.
    ========================================================================== */
 
 @import url('https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap');
 
-body.ss-vuexy-ui {
+body.ss-vuexy-ui,
+body.ss-vuexy-ui.light-mode {
     --vx-primary: var(--bs-primary, #7367f0);
     --vx-bg: #f8f7fa;
     --vx-surface: #ffffff;
@@ -18,12 +19,13 @@ body.ss-vuexy-ui {
     --vx-sidebar-bg: #ffffff;
     --vx-sidebar-text: #444050;
     --vx-sidebar-hover: rgba(47, 43, 61, 0.06);
+    --vx-pill-bg: rgba(115, 103, 240, 0.14);
     --vx-shadow: 0 0.1875rem 0.75rem 0 rgba(47, 43, 61, 0.14);
     --vx-shadow-sm: 0 0.125rem 0.375rem 0 rgba(47, 43, 61, 0.12);
     --vx-radius: 0.5rem;
     --vx-radius-sm: 0.375rem;
     font-family: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
-    color: var(--vx-text);
+    color: var(--vx-text) !important;
     background-color: var(--vx-bg) !important;
     -webkit-font-smoothing: antialiased;
 }
@@ -39,63 +41,112 @@ body.ss-vuexy-ui.dark {
     --vx-sidebar-bg: #2f3349;
     --vx-sidebar-text: #cfcde4;
     --vx-sidebar-hover: rgba(207, 205, 228, 0.08);
-    --vx-shadow: 0 0.1875rem 0.75rem 0 rgba(19, 17, 32, 0.24);
-    --vx-shadow-sm: 0 0.125rem 0.375rem 0 rgba(19, 17, 32, 0.2);
-}
-
-/* Canvas & Wrapper */
-body.ss-vuexy-ui.skin-blue .wrapper,
-body.ss-vuexy-ui .wrapper,
-body.ss-vuexy-ui .content-wrapper,
-body.ss-vuexy-ui .right-side {
+    --vx-pill-bg: rgba(115, 103, 240, 0.22);
+    --vx-shadow: 0 0.1875rem 0.75rem 0 rgba(19, 17, 32, 0.28);
+    --vx-shadow-sm: 0 0.125rem 0.375rem 0 rgba(19, 17, 32, 0.22);
+    color: var(--vx-text) !important;
     background-color: var(--vx-bg) !important;
 }
 
-body.ss-vuexy-ui .content {
-    padding: 20px 24px;
+/* Bordered layout support (when shadow-applied is off) */
+body.ss-vuexy-ui:not(.shadow-applied) {
+    --vx-shadow: none;
+    --vx-shadow-sm: none;
 }
 
-/* Top Navbar */
+/* Canvas & Wrapper */
+body.ss-vuexy-ui.skin-blue.light-mode .wrapper,
+body.ss-vuexy-ui.skin-blue.dark .wrapper,
+body.ss-vuexy-ui.skin-blue .wrapper,
+body.ss-vuexy-ui .wrapper,
+body.ss-vuexy-ui.light-mode .content-wrapper,
+body.ss-vuexy-ui.dark .content-wrapper,
+body.ss-vuexy-ui .content-wrapper,
+body.ss-vuexy-ui .right-side {
+    background-color: var(--vx-bg) !important;
+    color: var(--vx-text) !important;
+}
+
+body.ss-vuexy-ui .content {
+    padding: 20px 24px !important;
+}
+
+/* ==========================================================================
+   Vuexy Top Header & Floating Navbar
+   ========================================================================== */
+body.ss-vuexy-ui.skin-blue.light-mode .main-header,
+body.ss-vuexy-ui.skin-blue.dark .main-header,
 body.ss-vuexy-ui.skin-blue .main-header,
 body.ss-vuexy-ui .main-header {
-    background-color: var(--vx-surface) !important;
-    border-bottom: 1px solid var(--vx-border) !important;
-    box-shadow: var(--vx-shadow-sm) !important;
+    background-color: transparent !important;
+    border-bottom: none !important;
+    box-shadow: none !important;
+    max-height: none !important;
 }
 
+body.ss-vuexy-ui.skin-blue.light-mode .main-header .logo,
+body.ss-vuexy-ui.skin-blue.dark .main-header .logo,
 body.ss-vuexy-ui.skin-blue .main-header .logo,
 body.ss-vuexy-ui .main-header .logo {
     background-color: var(--vx-sidebar-bg) !important;
     color: var(--vx-text) !important;
     border-right: 1px solid var(--vx-border) !important;
     border-bottom: 1px solid var(--vx-border) !important;
+    height: 62px !important;
+    line-height: 62px !important;
 }
 
+body.ss-vuexy-ui.skin-blue.light-mode .main-header .navbar,
+body.ss-vuexy-ui.skin-blue.dark .main-header .navbar,
 body.ss-vuexy-ui.skin-blue .main-header .navbar,
 body.ss-vuexy-ui .main-header .navbar {
-    background-color: var(--vx-surface) !important;
+    background-color: color-mix(in srgb, var(--vx-surface) 92%, transparent) !important;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
     color: var(--vx-text) !important;
-    box-shadow: none !important;
+    border: 1px solid var(--vx-border) !important;
+    border-radius: var(--vx-radius) !important;
+    box-shadow: var(--vx-shadow) !important;
+    margin: 12px 24px 0 254px !important;
+    min-height: 56px !important;
+    padding: 4px 14px !important;
 }
 
+body.ss-vuexy-ui.sidebar-collapse .main-header .navbar {
+    margin-left: 74px !important;
+}
+
+@media (max-width: 767px) {
+    body.ss-vuexy-ui.skin-blue .main-header .navbar,
+    body.ss-vuexy-ui .main-header .navbar {
+        margin: 8px 12px 0 12px !important;
+    }
+}
+
+body.ss-vuexy-ui.skin-blue.light-mode .main-header .navbar .nav > li > a,
+body.ss-vuexy-ui.skin-blue.dark .main-header .navbar .nav > li > a,
 body.ss-vuexy-ui.skin-blue .main-header .navbar .nav > li > a,
 body.ss-vuexy-ui.skin-blue .main-header .sidebar-toggle,
 body.ss-vuexy-ui .main-header .navbar .nav > li > a,
 body.ss-vuexy-ui .main-header .sidebar-toggle {
     color: var(--vx-text) !important;
+    background: transparent !important;
+    border-radius: var(--vx-radius-sm) !important;
 }
 
 body.ss-vuexy-ui .main-header .navbar .sidebar-session {
-    font-weight: 600;
-    font-size: 14.5px;
+    font-weight: 600 !important;
+    font-size: 14.5px !important;
     color: var(--vx-text) !important;
+    line-height: 46px !important;
 }
 
+body.ss-vuexy-ui.skin-blue .main-header .navbar .nav > li > a:hover,
+body.ss-vuexy-ui.skin-blue .main-header .sidebar-toggle:hover,
 body.ss-vuexy-ui .main-header .navbar .nav > li > a:hover,
 body.ss-vuexy-ui .main-header .sidebar-toggle:hover {
     color: var(--vx-primary) !important;
     background-color: var(--vx-sidebar-hover) !important;
-    border-radius: var(--vx-radius-sm);
 }
 
 body.ss-vuexy-ui .search-form .form-control,
@@ -104,7 +155,8 @@ body.ss-vuexy-ui .main-header .navbar-form .form-control {
     border: 1px solid var(--vx-border) !important;
     border-radius: var(--vx-radius-sm) 0 0 var(--vx-radius-sm) !important;
     color: var(--vx-text) !important;
-    height: 36px;
+    padding-left: 12px !important;
+    height: 36px !important;
 }
 
 body.ss-vuexy-ui .search-form .btn,
@@ -114,10 +166,14 @@ body.ss-vuexy-ui .main-header .navbar-form .btn {
     border-left: 0 !important;
     border-radius: 0 var(--vx-radius-sm) var(--vx-radius-sm) 0 !important;
     color: var(--vx-text-muted) !important;
-    height: 36px;
+    height: 36px !important;
 }
 
-/* Sidebar — Vuexy Clean Light / Dark Surface with Gradient Active Pill */
+/* ==========================================================================
+   Vuexy Vertical Sidebar (Clean Light / Dark Surface + Gradient Active Pill)
+   ========================================================================== */
+body.ss-vuexy-ui.skin-blue.light-mode .main-sidebar,
+body.ss-vuexy-ui.skin-blue.dark .main-sidebar,
 body.ss-vuexy-ui.skin-blue .main-sidebar,
 body.ss-vuexy-ui.skin-blue .left-side,
 body.ss-vuexy-ui .main-sidebar,
@@ -125,26 +181,55 @@ body.ss-vuexy-ui .left-side {
     background-color: var(--vx-sidebar-bg) !important;
     border-right: 1px solid var(--vx-border) !important;
     box-shadow: var(--vx-shadow-sm) !important;
+    padding-top: 62px !important;
+}
+
+body.ss-vuexy-ui .main-sidebar .sessionul.fixedmenu {
+    background-color: transparent !important;
+    border-bottom: 1px solid var(--vx-border) !important;
+    margin: 8px 12px 10px !important;
+    padding: 4px 0 10px !important;
+}
+
+body.ss-vuexy-ui .main-sidebar .sessionul.fixedmenu > li > a {
+    color: var(--vx-sidebar-text) !important;
+    background-color: var(--vx-surface-alt) !important;
+    border: 1px solid var(--vx-border) !important;
+    border-radius: var(--vx-radius-sm) !important;
+    padding: 7px 10px !important;
+    margin-bottom: 5px !important;
+    font-size: 12.5px !important;
+    font-weight: 500 !important;
+}
+
+body.ss-vuexy-ui .main-sidebar .sessionul.fixedmenu > li > a:hover {
+    border-color: var(--vx-primary) !important;
+    color: var(--vx-primary) !important;
 }
 
 body.ss-vuexy-ui .sidebar-menu {
-    padding: 8px 10px;
+    padding: 6px 10px !important;
 }
 
 body.ss-vuexy-ui .sidebar-menu > li {
-    margin-bottom: 3px;
+    margin-bottom: 3px !important;
 }
 
+body.ss-vuexy-ui.skin-blue.light-mode .sidebar-menu > li > a,
+body.ss-vuexy-ui.skin-blue.dark .sidebar-menu > li > a,
+body.ss-vuexy-ui.skin-blue .sidebar-menu > li > a,
 body.ss-vuexy-ui .sidebar-menu > li > a {
     color: var(--vx-sidebar-text) !important;
+    background: transparent !important;
     border-radius: var(--vx-radius-sm) !important;
     padding: 9px 12px !important;
-    font-size: 13.5px;
-    font-weight: 500;
+    font-size: 13.5px !important;
+    font-weight: 500 !important;
     border-left: 0 !important;
     transition: background-color 0.15s ease, color 0.15s ease;
 }
 
+body.ss-vuexy-ui.skin-blue .sidebar-menu > li > a > i,
 body.ss-vuexy-ui .sidebar-menu > li > a > i,
 body.ss-vuexy-ui .sidebar-menu > li > a > .fa {
     width: 20px;
@@ -153,60 +238,176 @@ body.ss-vuexy-ui .sidebar-menu > li > a > .fa {
     opacity: 0.85;
 }
 
+body.ss-vuexy-ui.skin-blue .sidebar-menu > li:hover > a,
 body.ss-vuexy-ui .sidebar-menu > li:hover > a {
     background-color: var(--vx-sidebar-hover) !important;
     color: var(--vx-text) !important;
 }
 
+body.ss-vuexy-ui.skin-blue.light-mode .sidebar-menu > li.active > a,
+body.ss-vuexy-ui.skin-blue.dark .sidebar-menu > li.active > a,
+body.ss-vuexy-ui.skin-blue .sidebar-menu > li.active > a,
 body.ss-vuexy-ui .sidebar-menu > li.active > a {
     background: linear-gradient(270deg, color-mix(in srgb, var(--vx-primary) 70%, #ffffff) 0%, var(--vx-primary) 100%) !important;
     background-color: var(--vx-primary) !important;
     color: #ffffff !important;
-    font-weight: 600;
-    box-shadow: 0 2px 6px color-mix(in srgb, var(--vx-primary) 38%, transparent);
+    font-weight: 600 !important;
+    box-shadow: 0 2px 6px color-mix(in srgb, var(--vx-primary) 38%, transparent) !important;
 }
 
+body.ss-vuexy-ui.skin-blue .sidebar-menu > li.active > a > i,
 body.ss-vuexy-ui .sidebar-menu > li.active > a > i,
 body.ss-vuexy-ui .sidebar-menu > li.active > a > .fa {
     color: #ffffff !important;
     opacity: 1;
 }
 
+body.ss-vuexy-ui.skin-blue .sidebar-menu > li > .treeview-menu,
 body.ss-vuexy-ui .sidebar-menu .treeview-menu {
     background: transparent !important;
-    padding: 4px 0 4px 12px !important;
+    padding: 4px 0 6px 10px !important;
 }
 
+body.ss-vuexy-ui.skin-blue .sidebar-menu .treeview-menu > li > a,
 body.ss-vuexy-ui .sidebar-menu .treeview-menu > li > a {
     color: var(--vx-text-muted) !important;
-    border-radius: var(--vx-radius-sm);
+    background: transparent !important;
+    background-image: none !important;
+    border-radius: var(--vx-radius-sm) !important;
     padding: 7px 12px !important;
-    font-size: 13px;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    margin: 1px 0 !important;
 }
 
-body.ss-vuexy-ui .sidebar-menu .treeview-menu > li > a:hover,
+body.ss-vuexy-ui.skin-blue .sidebar-menu .treeview-menu > li > a:hover,
+body.ss-vuexy-ui .sidebar-menu .treeview-menu > li > a:hover {
+    color: var(--vx-primary) !important;
+    background-color: var(--vx-sidebar-hover) !important;
+}
+
+body.ss-vuexy-ui.skin-blue .sidebar-menu .treeview-menu > li.active > a,
 body.ss-vuexy-ui .sidebar-menu .treeview-menu > li.active > a {
     color: var(--vx-primary) !important;
-    background-color: color-mix(in srgb, var(--vx-primary) 10%, transparent) !important;
-    font-weight: 500;
+    background-color: var(--vx-pill-bg) !important;
+    font-weight: 600 !important;
 }
 
-/* Cards & Boxes */
+/* ==========================================================================
+   Cards, Dashboard KPI Tiles & Boxes
+   ========================================================================== */
+body.ss-vuexy-ui.light-mode .box,
+body.ss-vuexy-ui.dark .box,
 body.ss-vuexy-ui .box,
 body.ss-vuexy-ui .card,
+body.ss-vuexy-ui .panel,
+body.ss-vuexy-ui .info-box,
+body.ss-vuexy-ui .small-box,
+body.ss-vuexy-ui .topprograssstart,
 body.ss-vuexy-ui .nav-tabs-custom {
     background-color: var(--vx-surface) !important;
     border: 1px solid var(--vx-border) !important;
     border-top: 1px solid var(--vx-border) !important;
     border-radius: var(--vx-radius) !important;
     box-shadow: var(--vx-shadow) !important;
-    margin-bottom: 20px;
+    color: var(--vx-text) !important;
+    margin-bottom: 20px !important;
 }
 
-body.ss-vuexy-ui .box-header {
+body.ss-vuexy-ui .topprograssstart {
+    padding: 18px 20px !important;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+body.ss-vuexy-ui .topprograssstart:hover,
+body.ss-vuexy-ui .info-box:hover {
+    transform: translateY(-2px);
+}
+
+body.ss-vuexy-ui .topprograssstart p {
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    color: var(--vx-text-muted) !important;
+    margin-bottom: 10px !important;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+body.ss-vuexy-ui .topprograssstart p .ftlayer {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: var(--vx-radius-sm);
+    background-color: var(--vx-pill-bg);
+    color: var(--vx-primary);
+    font-size: 15px;
+    flex-shrink: 0;
+}
+
+body.ss-vuexy-ui .topprograssstart p span.pull-right {
+    margin-left: auto;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--vx-text) !important;
+}
+
+body.ss-vuexy-ui .progress.progress-micro,
+body.ss-vuexy-ui .progress-sm,
+body.ss-vuexy-ui .progress-minibar {
+    height: 6px !important;
+    border-radius: 999px !important;
+    background-color: var(--vx-surface-alt) !important;
+    box-shadow: none !important;
+    margin-bottom: 0 !important;
+}
+
+body.ss-vuexy-ui .progress-bar {
+    border-radius: 999px !important;
+    box-shadow: none !important;
+}
+
+body.ss-vuexy-ui .info-box {
+    overflow: hidden;
+    padding: 12px !important;
+    min-height: 78px !important;
+}
+
+body.ss-vuexy-ui .info-box-icon {
+    border-radius: var(--vx-radius-sm) !important;
+    width: 52px !important;
+    height: 52px !important;
+    line-height: 52px !important;
+    font-size: 22px !important;
+}
+
+body.ss-vuexy-ui .info-box-content {
+    margin-left: 64px !important;
+    padding: 2px 8px !important;
+}
+
+body.ss-vuexy-ui .info-box-text {
+    font-size: 11.5px !important;
+    font-weight: 600 !important;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    color: var(--vx-text-muted) !important;
+}
+
+body.ss-vuexy-ui .info-box-number {
+    font-size: 21px !important;
+    font-weight: 700 !important;
+    color: var(--vx-text) !important;
+}
+
+body.ss-vuexy-ui .box-header,
+body.ss-vuexy-ui .panel-heading {
     padding: 16px 20px !important;
     border-bottom: 1px solid var(--vx-border) !important;
     background: transparent !important;
+    color: var(--vx-text) !important;
 }
 
 body.ss-vuexy-ui .box-header .box-title {
@@ -215,43 +416,36 @@ body.ss-vuexy-ui .box-header .box-title {
     color: var(--vx-text) !important;
 }
 
-body.ss-vuexy-ui .box-body {
+body.ss-vuexy-ui .box-body,
+body.ss-vuexy-ui .panel-body {
     padding: 20px !important;
 }
 
-body.ss-vuexy-ui .box-footer {
+body.ss-vuexy-ui .box-footer,
+body.ss-vuexy-ui .panel-footer {
     background-color: var(--vx-surface) !important;
     border-top: 1px solid var(--vx-border) !important;
     padding: 14px 20px !important;
     border-radius: 0 0 var(--vx-radius) var(--vx-radius) !important;
 }
 
-/* KPI / Info Boxes */
-body.ss-vuexy-ui .info-box,
-body.ss-vuexy-ui .small-box {
-    background-color: var(--vx-surface) !important;
-    border: 1px solid var(--vx-border) !important;
-    border-radius: var(--vx-radius) !important;
-    box-shadow: var(--vx-shadow) !important;
-    color: var(--vx-text) !important;
-}
-
-body.ss-vuexy-ui .info-box-icon {
-    border-radius: var(--vx-radius-sm) !important;
-}
-
-/* Buttons */
+/* ==========================================================================
+   Buttons, Forms, Tables, Tabs, Modals & Footer
+   ========================================================================== */
 body.ss-vuexy-ui .btn {
     border-radius: var(--vx-radius-sm) !important;
-    font-weight: 500;
+    font-weight: 500 !important;
+    font-size: 13px !important;
+    padding: 7px 14px;
+    background-image: none !important;
     transition: all 0.15s ease;
 }
 
 body.ss-vuexy-ui .btn-primary {
     background-color: var(--vx-primary) !important;
     border-color: var(--vx-primary) !important;
-    color: #ffffff !important;
-    box-shadow: 0 2px 6px color-mix(in srgb, var(--vx-primary) 30%, transparent);
+    color: var(--bs-primary-contrast, #ffffff) !important;
+    box-shadow: 0 2px 6px color-mix(in srgb, var(--vx-primary) 32%, transparent) !important;
 }
 
 body.ss-vuexy-ui .btn-primary:hover,
@@ -265,13 +459,20 @@ body.ss-vuexy-ui .btn-default {
     color: var(--vx-text) !important;
 }
 
-/* Form Controls */
+body.ss-vuexy-ui label {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--vx-text) !important;
+}
+
 body.ss-vuexy-ui .form-control,
 body.ss-vuexy-ui .select2-container--default .select2-selection--single {
     background-color: var(--vx-surface) !important;
     border: 1px solid var(--vx-border-strong) !important;
     border-radius: var(--vx-radius-sm) !important;
     color: var(--vx-text) !important;
+    min-height: 36px;
+    box-shadow: none !important;
 }
 
 body.ss-vuexy-ui .form-control:focus {
@@ -279,38 +480,47 @@ body.ss-vuexy-ui .form-control:focus {
     box-shadow: 0 0 0 0.15rem color-mix(in srgb, var(--vx-primary) 20%, transparent) !important;
 }
 
-/* Tables */
 body.ss-vuexy-ui .table > thead > tr > th {
     background-color: var(--vx-surface-alt) !important;
     color: var(--vx-text) !important;
-    font-weight: 600;
-    font-size: 12px;
+    font-weight: 600 !important;
+    font-size: 12px !important;
     text-transform: uppercase;
     letter-spacing: 0.4px;
     border-bottom: 1px solid var(--vx-border) !important;
+    padding: 11px 14px !important;
 }
 
 body.ss-vuexy-ui .table > tbody > tr > td {
     border-top: 1px solid var(--vx-border) !important;
-    color: var(--vx-text);
-    vertical-align: middle;
+    color: var(--vx-text) !important;
+    padding: 11px 14px !important;
+    vertical-align: middle !important;
 }
 
-/* Tabs & Modals */
+body.ss-vuexy-ui .table-hover > tbody > tr:hover,
+body.ss-vuexy-ui table.dataTable tbody tr:hover {
+    background-color: var(--vx-surface-alt) !important;
+}
+
 body.ss-vuexy-ui .nav-tabs-custom > .nav-tabs {
     border-bottom: 1px solid var(--vx-border) !important;
-    padding: 0 12px;
+    padding: 0 14px;
+    background: transparent !important;
 }
 
 body.ss-vuexy-ui .nav-tabs-custom > .nav-tabs > li.active {
-    border-top-color: var(--vx-primary) !important;
+    border-top: 0 !important;
+    border-bottom: 2px solid var(--vx-primary) !important;
 }
 
 body.ss-vuexy-ui .nav-tabs-custom > .nav-tabs > li.active > a {
     color: var(--vx-primary) !important;
-    font-weight: 600;
+    font-weight: 600 !important;
+    background: transparent !important;
 }
 
+body.ss-vuexy-ui .dropdown-menu,
 body.ss-vuexy-ui .modal-content {
     background-color: var(--vx-surface) !important;
     border: 1px solid var(--vx-border) !important;
@@ -322,4 +532,16 @@ body.ss-vuexy-ui .modal-content {
 body.ss-vuexy-ui .modal-header,
 body.ss-vuexy-ui .modal-footer {
     border-color: var(--vx-border) !important;
+}
+
+body.ss-vuexy-ui .alert,
+body.ss-vuexy-ui .dashalert {
+    border-radius: var(--vx-radius-sm) !important;
+}
+
+body.ss-vuexy-ui .main-footer {
+    background-color: var(--vx-surface) !important;
+    border-top: 1px solid var(--vx-border) !important;
+    color: var(--vx-text-muted) !important;
+    font-size: 13px !important;
 }
