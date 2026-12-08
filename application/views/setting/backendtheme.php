@@ -225,6 +225,7 @@
                                             ?>
                                         </ul>
                                   
+                                        <div class="vex-hide-option" style="<?php echo ($current_ui_style === 'vex') ? 'display:none;' : ''; ?>">
                                         <h3 class="template-form-label"><?php echo $this->lang->line('skins_shadow_bordered');?></h3>
                                         <ul class="template-custom-option">
                                             <?php
@@ -271,6 +272,7 @@
                                             }
                                             ?>
                                         </ul>
+                                        </div>
 
                                         <h3 class="template-form-label displayinline"><?php echo $this->lang->line('primary_color');?></h3>
 
@@ -364,6 +366,7 @@
         $('#admin_ui_style_input').val(style);
         $('.ui-style-btn').removeClass('active');
         $(this).addClass('active');
+        $('.vex-hide-option').toggle(style !== 'vex');
     });
 
 

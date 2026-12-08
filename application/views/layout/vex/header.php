@@ -27,7 +27,10 @@ $result        = $this->customlib->getLoggedInUserData();
     <link rel="stylesheet" href="<?php echo base_url('backend/plugins/daterangepicker/daterangepicker-bs3.css'); ?>" />
     <link rel="stylesheet" href="<?php echo base_url('backend/toast-alert/toastr.css'); ?>" />
     <link rel="stylesheet" href="<?php echo base_url('backend/plugins/select2/select2.min.css'); ?>" />
-    <link rel="stylesheet" href="<?php echo base_url('backend/vex/css/vex-bs3-bridge.css?v=2'); ?>" />
+    <link rel="stylesheet" href="<?php echo base_url('backend/vex/css/vex-bs3-bridge.css?v=3'); ?>" />
+    <?php if ($this->router->fetch_class() === 'calendar'): ?>
+    <link rel="stylesheet" href="<?php echo base_url('backend/fullcalendar/dist/fullcalendar.min.css'); ?>" />
+    <?php endif; ?>
 
     <style>
         :root { --bs-primary: <?php echo html_escape($theme_color); ?>; }

@@ -11,7 +11,11 @@ body {
 
 /* Neutralize double-nested .content-wrapper > .content from legacy BS3 views */
 .container-xxl > .content-wrapper,
-.container-fluid > .content-wrapper {
+.container-fluid > .content-wrapper,
+.container-xxl > .wrapper,
+.container-fluid > .wrapper,
+.container-xxl > .wrapper > .content-wrapper,
+.container-fluid > .wrapper > .content-wrapper {
     background: transparent !important;
     padding: 0 !important;
     min-height: auto !important;
@@ -19,8 +23,17 @@ body {
 }
 
 .container-xxl > .content-wrapper > .content,
-.container-fluid > .content-wrapper > .content {
+.container-fluid > .content-wrapper > .content,
+.container-xxl > .wrapper > .content-wrapper > .content,
+.container-fluid > .wrapper > .content-wrapper > .content {
     padding: 0 !important;
+}
+
+/* Prevent oversized legacy logos/images from overlapping columns */
+.box-body img,
+.img-responsive {
+    max-width: 100%;
+    height: auto;
 }
 
 /* Map Smart School AdminLTE .box / .panel / .nav-tabs-custom to Vex BS5 Cards */
@@ -298,14 +311,21 @@ body {
     color: var(--bs-body-color, #444050);
 }
 
-/* Quick Links Mega-Dropdown */
-.vex-quick-links-menu {
+/* Quick Links Mega-Dropdown (override core.css overflow:hidden) */
+.layout-navbar .navbar-dropdown .vex-quick-links-menu {
     width: 680px;
     max-width: 92vw;
     max-height: 75vh;
-    overflow-y: auto;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
     padding: 1rem 1.25rem;
 }
+
+/* Calendar color picker circles */
+.cpicker-wrapper { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+.cpicker { cursor: pointer; display: inline-block; transition: transform 0.15s ease; }
+.cpicker-small { width: 20px; height: 20px; }
+.cpicker-big { width: 26px; height: 26px; outline: 2px solid var(--bs-heading-color, #444050); outline-offset: 2px; }
 
 .vex-quick-grid {
     display: grid;
