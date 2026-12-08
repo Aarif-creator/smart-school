@@ -54,21 +54,35 @@ body.ss-vuexy-ui:not(.shadow-applied) {
     --vx-shadow-sm: none;
 }
 
-/* Canvas & Wrapper */
+/* Canvas & Wrapper — clear fixed floating navbar (12px top + 56px bar + 16px gap = 84px) */
 body.ss-vuexy-ui.skin-blue.light-mode .wrapper,
 body.ss-vuexy-ui.skin-blue.dark .wrapper,
 body.ss-vuexy-ui.skin-blue .wrapper,
-body.ss-vuexy-ui .wrapper,
+body.ss-vuexy-ui .wrapper {
+    background-color: var(--vx-bg) !important;
+    color: var(--vx-text) !important;
+}
+
 body.ss-vuexy-ui.light-mode .content-wrapper,
 body.ss-vuexy-ui.dark .content-wrapper,
 body.ss-vuexy-ui .content-wrapper,
 body.ss-vuexy-ui .right-side {
     background-color: var(--vx-bg) !important;
     color: var(--vx-text) !important;
+    padding-top: 84px !important;
+    min-height: 100vh !important;
+}
+
+@media (min-width: 768px) {
+    body.ss-vuexy-ui:not(.sidebar-collapse) .content-wrapper,
+    body.ss-vuexy-ui:not(.sidebar-collapse) .right-side,
+    body.ss-vuexy-ui:not(.sidebar-collapse) .main-footer {
+        margin-left: 250px !important;
+    }
 }
 
 body.ss-vuexy-ui .content {
-    padding: 20px 24px !important;
+    padding: 16px 24px 24px !important;
 }
 
 /* ==========================================================================
@@ -78,10 +92,21 @@ body.ss-vuexy-ui.skin-blue.light-mode .main-header,
 body.ss-vuexy-ui.skin-blue.dark .main-header,
 body.ss-vuexy-ui.skin-blue .main-header,
 body.ss-vuexy-ui .main-header {
+    position: fixed !important;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1030;
     background-color: transparent !important;
     border-bottom: none !important;
     box-shadow: none !important;
     max-height: none !important;
+    pointer-events: none;
+}
+
+body.ss-vuexy-ui .main-header .logo,
+body.ss-vuexy-ui .main-header .navbar {
+    pointer-events: auto;
 }
 
 body.ss-vuexy-ui.skin-blue.light-mode .main-header .logo,
@@ -91,9 +116,14 @@ body.ss-vuexy-ui .main-header .logo {
     background-color: var(--vx-sidebar-bg) !important;
     color: var(--vx-text) !important;
     border-right: 1px solid var(--vx-border) !important;
-    border-bottom: 1px solid var(--vx-border) !important;
-    height: 62px !important;
-    line-height: 62px !important;
+    border-bottom: none !important;
+    width: 250px !important;
+    height: 68px !important;
+    line-height: 68px !important;
+}
+
+body.ss-vuexy-ui.sidebar-collapse .main-header .logo {
+    width: 50px !important;
 }
 
 body.ss-vuexy-ui.skin-blue.light-mode .main-header .navbar,
@@ -107,8 +137,9 @@ body.ss-vuexy-ui .main-header .navbar {
     border: 1px solid var(--vx-border) !important;
     border-radius: var(--vx-radius) !important;
     box-shadow: var(--vx-shadow) !important;
-    margin: 12px 24px 0 254px !important;
+    margin: 12px 24px 0 274px !important;
     min-height: 56px !important;
+    height: 56px !important;
     padding: 4px 14px !important;
 }
 
@@ -117,9 +148,18 @@ body.ss-vuexy-ui.sidebar-collapse .main-header .navbar {
 }
 
 @media (max-width: 767px) {
+    body.ss-vuexy-ui .main-header .logo {
+        width: 100% !important;
+        height: 50px !important;
+        line-height: 50px !important;
+    }
     body.ss-vuexy-ui.skin-blue .main-header .navbar,
     body.ss-vuexy-ui .main-header .navbar {
         margin: 8px 12px 0 12px !important;
+    }
+    body.ss-vuexy-ui .content-wrapper,
+    body.ss-vuexy-ui .right-side {
+        padding-top: 120px !important;
     }
 }
 
@@ -181,14 +221,29 @@ body.ss-vuexy-ui .left-side {
     background-color: var(--vx-sidebar-bg) !important;
     border-right: 1px solid var(--vx-border) !important;
     box-shadow: var(--vx-shadow-sm) !important;
-    padding-top: 62px !important;
+    width: 250px !important;
+    padding-top: 72px !important;
+}
+
+body.ss-vuexy-ui.sidebar-collapse .main-sidebar,
+body.ss-vuexy-ui.sidebar-collapse .left-side {
+    width: 50px !important;
 }
 
 body.ss-vuexy-ui .main-sidebar .sessionul.fixedmenu {
     background-color: transparent !important;
     border-bottom: 1px solid var(--vx-border) !important;
-    margin: 8px 12px 10px !important;
-    padding: 4px 0 10px !important;
+    margin: 4px 12px 10px !important;
+    padding: 0 0 10px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 6px !important;
+    width: auto !important;
+}
+
+body.ss-vuexy-ui .main-sidebar .sessionul.fixedmenu > li {
+    width: 100% !important;
+    display: block !important;
 }
 
 body.ss-vuexy-ui .main-sidebar .sessionul.fixedmenu > li > a {
@@ -196,10 +251,15 @@ body.ss-vuexy-ui .main-sidebar .sessionul.fixedmenu > li > a {
     background-color: var(--vx-surface-alt) !important;
     border: 1px solid var(--vx-border) !important;
     border-radius: var(--vx-radius-sm) !important;
-    padding: 7px 10px !important;
-    margin-bottom: 5px !important;
+    padding: 8px 12px !important;
+    margin: 0 !important;
     font-size: 12.5px !important;
     font-weight: 500 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
 }
 
 body.ss-vuexy-ui .main-sidebar .sessionul.fixedmenu > li > a:hover {
@@ -306,12 +366,22 @@ body.ss-vuexy-ui .small-box,
 body.ss-vuexy-ui .topprograssstart,
 body.ss-vuexy-ui .nav-tabs-custom {
     background-color: var(--vx-surface) !important;
-    border: 1px solid var(--vx-border) !important;
-    border-top: 1px solid var(--vx-border) !important;
+    border: none !important;
+    border-top: none !important;
     border-radius: var(--vx-radius) !important;
     box-shadow: var(--vx-shadow) !important;
     color: var(--vx-text) !important;
     margin-bottom: 20px !important;
+}
+
+body.ss-vuexy-ui:not(.shadow-applied) .box,
+body.ss-vuexy-ui:not(.shadow-applied) .card,
+body.ss-vuexy-ui:not(.shadow-applied) .panel,
+body.ss-vuexy-ui:not(.shadow-applied) .info-box,
+body.ss-vuexy-ui:not(.shadow-applied) .small-box,
+body.ss-vuexy-ui:not(.shadow-applied) .topprograssstart,
+body.ss-vuexy-ui:not(.shadow-applied) .nav-tabs-custom {
+    border: 1px solid var(--vx-border) !important;
 }
 
 body.ss-vuexy-ui .topprograssstart {
