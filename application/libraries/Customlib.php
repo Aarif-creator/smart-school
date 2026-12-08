@@ -752,17 +752,17 @@ class Customlib
         foreach (array(APPPATH . 'config/admin_ui_style.json', APPPATH . 'cache/admin_ui_style.json') as $path) {
             if (is_file($path)) {
                 $data = json_decode(@file_get_contents($path), true);
-                if (isset($data['style']) && in_array($data['style'], array('classic', 'modern'), true)) {
+                if (isset($data['style']) && in_array($data['style'], array('classic', 'modern', 'vuexy'), true)) {
                     return $data['style'];
                 }
             }
         }
-        return 'modern';
+        return 'vuexy';
     }
 
     public function setAdminUiStyle($style)
     {
-        $style   = ($style === 'modern') ? 'modern' : 'classic';
+        $style   = in_array($style, array('classic', 'modern', 'vuexy'), true) ? $style : 'vuexy';
         $payload = json_encode(array('style' => $style));
         $primary = APPPATH . 'config/admin_ui_style.json';
         if (@file_put_contents($primary, $payload) !== false) {

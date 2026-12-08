@@ -32,3 +32,13 @@ Read this file first in any new chat so we never lose track.
 | `Smart School v7.3 Upgrade` (`smart_school_src_v7.3/`) | **In Progress — Phase 2 Ready** | See `SMART_SCHOOL_UPDATE_AND_FEATURE_PLAN.md` for the 4-phase roadmap. **`smart_school_src/`** is the clean v7.2 baseline with all Phase 1 fixes applied (SQLi, upload whitelist, path traversal, RBAC, hashing/randomness, cookie/session hardening, `MY_Controller` lazy-loading, chat search/polling + `session_write_close()`, and 13 PHP 8.2 syntax fixes across `libraries/` & `views/` — `1,508` files scanned, `0` syntax errors). **`smart_school_src_v7.3/`** is the new copy for building Phase 2 (New Addons), Phase 3 (Admin In-App Installer & Licensing), and Phase 4 (Final Packaging & Install). |
 | `Licensebox-license-manager` (`v1.7.2`) | Ready (in `work on this/`) | Security scan clean (`0` backdoors). Wired `core_init.php` (`L1c3n5380x4P1`) and `install/install.php` to `codemeonline.in/api/verify` (`product: 'licensebox'`); added `LICENSEBOX_LICENSES` to `LicenseServer/worker-standalone.js`; updated support/download/branding links in `install/` and views to `codemeonline.in`. |
 | `smart_school_addon_bundle_pack` (11 addons) | Ready (in `work on this/`) | Security scan clean (`21` ZIPs, `0` PHP backdoors/webshells, `0` Zip-Slip). No separate Envato/QDOCS license endpoints inside addons—all checks route through Smart School's `Auth.php` (`addonchk()` & `multiupdate()`), already wired to `codemeonline.in/api/verify`. Upload `installer/*.zip` via **Admin → Addons**. |
+
+## Next Session (Resume Here — Smart School v7.3)
+- **Done (`main` @ `a84219d6`):**
+  - Slim 2-step **System Updater** (`System_updater.php`, `admin/Updater.php`, `admin/updater/index.php`) with server readiness check, allowlisted R2/GitHub/codemeonline.in fetch, 1-click Backup + Install + Migrate + Finalize, and Rollback.
+  - **Classic / Modern Portal** switcher in **System Settings → Backend Theme** (`Schsettings.php`, `backendtheme.php`, `Customlib.php`, `header.php`, `backend/dist/css/modern-admin.css`).
+- **Tomorrow Morning:**
+  1. User will provide **UI mockup files** for the Modern Portal admin theme.
+  2. Rebuild `modern-admin.css` (and any minimal layout/view polish needed) to match the mockups cleanly without breaking Smart School modules.
+  3. Test Updater + Modern Theme on Cloudways, and move untracked `worker-standalone.js` out of the repo root.
+

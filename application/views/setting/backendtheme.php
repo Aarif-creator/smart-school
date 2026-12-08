@@ -11,6 +11,110 @@
                     display: none;
                     z-index: 1000;
                 }
+
+                .ui-style-grid {
+                    display: grid;
+                    grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+                    gap: 14px;
+                    margin-bottom: 18px;
+                }
+
+                .ui-style-card {
+                    position: relative;
+                    border: 2px solid #e2e5ec;
+                    border-radius: 10px;
+                    padding: 10px;
+                    cursor: pointer;
+                    background: #fff;
+                    text-align: left;
+                    transition: border-color .15s ease, box-shadow .15s ease, transform .15s ease;
+                }
+
+                .ui-style-card:hover {
+                    border-color: #7367f0;
+                    transform: translateY(-1px);
+                }
+
+                .ui-style-card.active {
+                    border-color: var(--bs-primary, #7367f0);
+                    box-shadow: 0 4px 14px rgba(115, 103, 240, 0.18);
+                }
+
+                .ui-style-thumb {
+                    height: 76px;
+                    border-radius: 6px;
+                    overflow: hidden;
+                    display: flex;
+                    border: 1px solid rgba(0, 0, 0, 0.08);
+                    margin-bottom: 8px;
+                }
+
+                .ui-style-thumb .th-side {
+                    width: 28%;
+                    padding: 6px 5px;
+                    display: flex;
+                    flex-direction: column;
+                    gap: 4px;
+                }
+
+                .ui-style-thumb .th-pill {
+                    height: 8px;
+                    border-radius: 3px;
+                    width: 100%;
+                }
+
+                .ui-style-thumb .th-line {
+                    height: 5px;
+                    border-radius: 2px;
+                    width: 80%;
+                    opacity: 0.35;
+                }
+
+                .ui-style-thumb .th-main {
+                    flex: 1;
+                    padding: 6px;
+                    display: flex;
+                    flex-direction: column;
+                    gap: 5px;
+                }
+
+                .ui-style-thumb .th-top {
+                    height: 10px;
+                    border-radius: 3px;
+                }
+
+                .ui-style-thumb .th-card {
+                    flex: 1;
+                    border-radius: 4px;
+                }
+
+                .ui-style-title {
+                    font-weight: 600;
+                    font-size: 13.5px;
+                    color: #2f2b3d;
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                }
+
+                .ui-style-desc {
+                    font-size: 11.5px;
+                    color: #6d6b77;
+                    margin-top: 2px;
+                }
+
+                .ui-style-badge {
+                    font-size: 10.5px;
+                    padding: 2px 6px;
+                    border-radius: 999px;
+                    background: #7367f0;
+                    color: #fff;
+                    display: none;
+                }
+
+                .ui-style-card.active .ui-style-badge {
+                    display: inline-block;
+                }
             </style>
             <?php $this->load->view('setting/_settingmenu'); ?>
            <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@simonwep/pickr/dist/themes/nano.min.css" />
@@ -46,12 +150,53 @@
                                 <div class="row">
                                     <div class="col-md-12">
                                         <h3 class="template-form-label mt5">Portal UI Design</h3>
-                                        <div class="btn-group" role="group" style="margin-bottom:14px;">
-                                            <button type="button" class="btn btn-sm ui-style-btn <?php echo ($current_ui_style === 'classic') ? 'btn-primary' : 'btn-default'; ?>" data-style="classic">
-                                                <i class="fa fa-columns"></i> Classic (Original)
+                                        <div class="ui-style-grid" role="radiogroup" aria-label="Portal UI Design">
+                                            <button type="button" class="ui-style-card ui-style-btn <?php echo ($current_ui_style === 'vuexy') ? 'active' : ''; ?>" data-style="vuexy">
+                                                <div class="ui-style-thumb">
+                                                    <div class="th-side" style="background:#ffffff;border-right:1px solid #e6e6e8;">
+                                                        <div class="th-pill" style="background:linear-gradient(270deg,#9e95f5,#7367f0);"></div>
+                                                        <div class="th-line" style="background:#444050;"></div>
+                                                        <div class="th-line" style="background:#444050;width:65%;"></div>
+                                                    </div>
+                                                    <div class="th-main" style="background:#f8f7fa;">
+                                                        <div class="th-top" style="background:#ffffff;border:1px solid #e6e6e8;"></div>
+                                                        <div class="th-card" style="background:#ffffff;box-shadow:0 2px 6px rgba(47,43,61,.12);"></div>
+                                                    </div>
+                                                </div>
+                                                <div class="ui-style-title">Vuexy (Default) <span class="ui-style-badge">Active</span></div>
+                                                <div class="ui-style-desc">Public Sans, light sidebar, elevated cards</div>
                                             </button>
-                                            <button type="button" class="btn btn-sm ui-style-btn <?php echo ($current_ui_style === 'modern') ? 'btn-primary' : 'btn-default'; ?>" data-style="modern">
-                                                <i class="fa fa-sparkles fa-magic"></i> Modern (Tabler)
+
+                                            <button type="button" class="ui-style-card ui-style-btn <?php echo ($current_ui_style === 'modern') ? 'active' : ''; ?>" data-style="modern">
+                                                <div class="ui-style-thumb">
+                                                    <div class="th-side" style="background:#182433;">
+                                                        <div class="th-pill" style="background:#066fd1;"></div>
+                                                        <div class="th-line" style="background:#ffffff;"></div>
+                                                        <div class="th-line" style="background:#ffffff;width:65%;"></div>
+                                                    </div>
+                                                    <div class="th-main" style="background:#f4f6fa;">
+                                                        <div class="th-top" style="background:#ffffff;border:1px solid #e6e8f0;"></div>
+                                                        <div class="th-card" style="background:#ffffff;border:1px solid #e6e8f0;"></div>
+                                                    </div>
+                                                </div>
+                                                <div class="ui-style-title">Modern (Tabler) <span class="ui-style-badge">Active</span></div>
+                                                <div class="ui-style-desc">Inter font, dark slate sidebar, crisp borders</div>
+                                            </button>
+
+                                            <button type="button" class="ui-style-card ui-style-btn <?php echo ($current_ui_style === 'classic') ? 'active' : ''; ?>" data-style="classic">
+                                                <div class="ui-style-thumb">
+                                                    <div class="th-side" style="background:#222d32;">
+                                                        <div class="th-pill" style="background:#3c8dbc;"></div>
+                                                        <div class="th-line" style="background:#b8c7ce;"></div>
+                                                        <div class="th-line" style="background:#b8c7ce;width:65%;"></div>
+                                                    </div>
+                                                    <div class="th-main" style="background:#ecf0f5;">
+                                                        <div class="th-top" style="background:#3c8dbc;"></div>
+                                                        <div class="th-card" style="background:#ffffff;border-top:2px solid #3c8dbc;"></div>
+                                                    </div>
+                                                </div>
+                                                <div class="ui-style-title">Classic (Original) <span class="ui-style-badge">Active</span></div>
+                                                <div class="ui-style-desc">Standard AdminLTE layout &amp; colors</div>
                                             </button>
                                         </div>
 
@@ -217,8 +362,8 @@
     $(document).on('click', '.ui-style-btn', function() {
         var style = $(this).data('style');
         $('#admin_ui_style_input').val(style);
-        $('.ui-style-btn').removeClass('btn-primary').addClass('btn-default');
-        $(this).removeClass('btn-default').addClass('btn-primary');
+        $('.ui-style-btn').removeClass('active');
+        $(this).addClass('active');
     });
 
 

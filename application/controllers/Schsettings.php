@@ -620,7 +620,7 @@ class Schsettings extends Admin_Controller
 
             $this->setting_model->add($data);
             $ui_style = $this->input->post('admin_ui_style');
-            if (in_array($ui_style, array('classic', 'modern'), true)) {
+            if (in_array($ui_style, array('classic', 'modern', 'vuexy'), true)) {
                 $this->customlib->setAdminUiStyle($ui_style);
             }
             $this->session->userdata['admin']['theme'] =[

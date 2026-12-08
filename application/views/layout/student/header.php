@@ -184,7 +184,12 @@ if ($this->customlib->getRTL() != "") {
         <?php if ($this->module_lib->hasModule('online_course') && $this->module_lib->hasModule('online_course')) {?>
         <script src="<?php echo base_url(); ?>backend/js/studentcourse.js"></script>
         <?php }?>
-<?php if ($this->customlib->getAdminUiStyle() === 'modern'): ?>
+<?php
+$ss_ui_style = $this->customlib->getAdminUiStyle();
+$ss_ui_class = ($ss_ui_style === 'vuexy') ? ' ss-vuexy-ui' : (($ss_ui_style === 'modern') ? ' ss-modern-ui' : '');
+if ($ss_ui_style === 'vuexy'): ?>
+  <link rel="stylesheet" href="<?php echo base_url('backend/dist/css/vuexy-admin.css?v=735'); ?>">
+<?php elseif ($ss_ui_style === 'modern'): ?>
   <link rel="stylesheet" href="<?php echo base_url('backend/dist/css/modern-admin.css?v=734'); ?>">
 <?php endif; ?>
     </head>
@@ -192,7 +197,7 @@ if ($this->customlib->getRTL() != "") {
          var baseurl = "<?php echo base_url(); ?>";
     </script>
 
-    <body class="hold-transition skin-blue fixed sidebar-mini<?php echo ($this->customlib->getAdminUiStyle() === 'modern') ? ' ss-modern-ui' : ''; ?>">
+    <body class="hold-transition skin-blue fixed sidebar-mini<?php echo $ss_ui_class; ?>">
  
         <div class="wrapper">
             <header class="main-header" id="alert">
