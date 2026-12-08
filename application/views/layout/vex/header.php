@@ -17,10 +17,9 @@ $result        = $this->customlib->getLoggedInUserData();
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="<?php echo base_url('backend/vex/fonts/iconify-icons.css'); ?>" />
+    <link rel="stylesheet" href="<?php echo base_url('backend/vex/fonts/vex-icons.css'); ?>" />
     <link rel="stylesheet" href="<?php echo base_url('backend/vex/css/core.css'); ?>" />
     <link rel="stylesheet" href="<?php echo base_url('backend/vex/perfect-scrollbar/perfect-scrollbar.css'); ?>" />
-    <link rel="stylesheet" href="<?php echo base_url('backend/vex/apex-charts/apex-charts.css'); ?>" />
 
     <!-- Legacy Smart School Plugin CSS for inner modules -->
     <link rel="stylesheet" href="<?php echo base_url('backend/dist/css/font-awesome.min.css'); ?>" />
@@ -28,7 +27,7 @@ $result        = $this->customlib->getLoggedInUserData();
     <link rel="stylesheet" href="<?php echo base_url('backend/plugins/daterangepicker/daterangepicker-bs3.css'); ?>" />
     <link rel="stylesheet" href="<?php echo base_url('backend/toast-alert/toastr.css'); ?>" />
     <link rel="stylesheet" href="<?php echo base_url('backend/plugins/select2/select2.min.css'); ?>" />
-    <link rel="stylesheet" href="<?php echo base_url('backend/vex/css/vex-bs3-bridge.css?v=1'); ?>" />
+    <link rel="stylesheet" href="<?php echo base_url('backend/vex/css/vex-bs3-bridge.css?v=2'); ?>" />
 
     <style>
         :root { --bs-primary: <?php echo html_escape($theme_color); ?>; }
@@ -90,6 +89,65 @@ $result        = $this->customlib->getLoggedInUserData();
                             </a>
                         </li>
                         <?php endif; ?>
+
+                        <!-- Quick Links Mega-Dropdown -->
+                        <li class="nav-item dropdown-shortcuts navbar-dropdown dropdown">
+                            <a class="nav-link dropdown-toggle hide-arrow btn btn-icon rounded-pill" href="javascript:void(0);" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false" title="<?php echo html_escape($this->lang->line('quick_links')); ?>">
+                                <i class="icon-base ti tabler-layout-grid icon-md"></i>
+                            </a>
+                            <div class="dropdown-menu dropdown-menu-end vex-quick-links-menu">
+                                <div class="d-flex align-items-center justify-content-between pb-2 mb-3 border-bottom">
+                                    <h6 class="mb-0 fw-semibold"><?php echo html_escape($this->lang->line('quick_links')); ?></h6>
+                                </div>
+                                <div class="vex-quick-grid">
+                                    <?php
+                                    $quick_list = side_menu_list('-1');
+                                    if (!empty($quick_list)):
+                                        foreach ($quick_list as $ql_val):
+                                            $m_perm = access_permission_sidebar_remove_pipe($ql_val->access_permissions);
+                                            $m_acc  = false;
+                                            if (!empty($m_perm)) {
+                                                foreach ($m_perm as $mpv) {
+                                                    $cp = access_permission_remove_comma($mpv);
+                                                    if ($this->rbac->hasPrivilege($cp[0], $cp[1])) {
+                                                        $m_acc = true;
+                                                        break;
+                                                    }
+                                                }
+                                            }
+                                            if ($m_acc && $this->module_lib->hasModule($ql_val->short_code) && $this->module_lib->hasActive($ql_val->short_code)):
+                                    ?>
+                                    <div class="vex-quick-group">
+                                        <h6><i class="<?php echo html_escape($ql_val->icon); ?>"></i> <?php echo $this->lang->line($ql_val->lang_key) ?: html_escape($ql_val->menu); ?></h6>
+                                        <?php if (!empty($ql_val->submenus)): ?>
+                                        <ul>
+                                            <?php
+                                            foreach ($ql_val->submenus as $sub_val):
+                                                $s_perm = access_permission_sidebar_remove_pipe($sub_val->access_permissions);
+                                                $s_acc  = false;
+                                                if (!empty($s_perm)) {
+                                                    foreach ($s_perm as $spv) {
+                                                        $scp = access_permission_remove_comma($spv);
+                                                        if ($this->rbac->hasPrivilege($scp[0], $scp[1])) {
+                                                            $s_acc = true;
+                                                            break;
+                                                        }
+                                                    }
+                                                }
+                                                if ($s_acc):
+                                                    if (!empty($sub_val->permission_group_id) && !$this->module_lib->hasActive($sub_val->short_code)) {
+                                                        continue;
+                                                    }
+                                            ?>
+                                            <li><a href="<?php echo site_url($sub_val->url); ?>"><?php echo $this->lang->line($sub_val->lang_key) ?: html_escape($sub_val->menu); ?></a></li>
+                                            <?php endif; endforeach; ?>
+                                        </ul>
+                                        <?php endif; ?>
+                                    </div>
+                                    <?php endif; endforeach; endif; ?>
+                                </div>
+                            </div>
+                        </li>
 
                         <!-- User Dropdown -->
                         <?php

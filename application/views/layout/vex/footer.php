@@ -15,11 +15,30 @@
     <div class="layout-overlay layout-menu-toggle"></div>
 </div><!-- /.layout-wrapper -->
 
+<!-- Session Switcher Modal -->
+<div class="modal fade" id="sessionModal" tabindex="-1" aria-labelledby="sessionModalLabel" aria-hidden="true">
+    <form action="<?php echo site_url('admin/admin/activeSession'); ?>" id="form_modal_session">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="sessionModalLabel"><?php echo $this->lang->line('current_session'); ?></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body sessionmodal_body"></div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary submit_session" data-loading-text="<i class='fa fa-spinner fa-spin'></i> <?php echo html_escape($this->lang->line('please_wait')); ?>">
+                        <?php echo $this->lang->line('save'); ?>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
 <!-- Vex Bootstrap 5 Core JS -->
 <script src="<?php echo base_url('backend/vex/js/bootstrap.js'); ?>"></script>
 <script src="<?php echo base_url('backend/vex/perfect-scrollbar/perfect-scrollbar.js'); ?>"></script>
 <script src="<?php echo base_url('backend/vex/js/menu.js'); ?>"></script>
-<script src="<?php echo base_url('backend/vex/apex-charts/apexcharts.js'); ?>"></script>
 
 <!-- Smart School Core JS & Plugins -->
 <script src="<?php echo base_url('backend/toast-alert/toastr.js'); ?>"></script>
@@ -63,13 +82,24 @@
     }
     bridgeBs3Attributes(document);
 
-    // 3. Bridge jQuery $().modal('show'|'hide') & $().button('loading'|'reset') to BS5
+    // 3. Bridge jQuery $().modal('show'|'hide'|options) & $().button('loading'|'reset') to BS5
     if ($.fn && typeof bootstrap !== 'undefined') {
         $.fn.modal = function(action) {
             return this.each(function() {
-                var instance = bootstrap.Modal.getOrCreateInstance(this);
-                if (action === 'hide') instance.hide();
-                else instance.show();
+                var opts = (typeof action === 'object' && action !== null) ? {
+                    backdrop: action.backdrop !== undefined ? action.backdrop : true,
+                    keyboard: action.keyboard !== undefined ? action.keyboard : true
+                } : undefined;
+                var instance = bootstrap.Modal.getOrCreateInstance(this, opts);
+                if (action === 'hide') {
+                    instance.hide();
+                } else if (action === 'toggle') {
+                    instance.toggle();
+                } else if (typeof action === 'object' && action !== null) {
+                    if (action.show !== false) instance.show();
+                } else {
+                    instance.show();
+                }
             });
         };
         $.fn.button = function(state) {

@@ -17,10 +17,20 @@
     <div class="menu-inner-shadow"></div>
 
     <div class="px-3 pb-2">
+        <?php if ($this->rbac->hasPrivilege('quick_session_change', 'can_view')): ?>
+        <a href="javascript:void(0);" data-bs-toggle="modal" data-bs-target="#sessionModal" class="d-flex align-items-center justify-content-between rounded px-3 py-2 text-decoration-none" style="background: rgba(115,103,240,0.08); font-size:0.8rem;" title="<?php echo html_escape($this->lang->line('current_session')); ?>">
+            <span class="text-muted"><?php echo $this->lang->line('current_session'); ?></span>
+            <strong class="text-primary d-flex align-items-center gap-1">
+                <?php echo html_escape($this->setting_model->getCurrentSessionName()); ?>
+                <i class="icon-base ti tabler-pencil" style="font-size:0.85rem;"></i>
+            </strong>
+        </a>
+        <?php else: ?>
         <div class="d-flex align-items-center justify-content-between rounded px-3 py-2" style="background: rgba(115,103,240,0.08); font-size:0.8rem;">
             <span class="text-muted"><?php echo $this->lang->line('current_session'); ?></span>
             <strong class="text-primary"><?php echo html_escape($this->setting_model->getCurrentSessionName()); ?></strong>
         </div>
+        <?php endif; ?>
     </div>
 
     <ul class="menu-inner py-1">
