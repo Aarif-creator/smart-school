@@ -184,13 +184,15 @@ if ($this->customlib->getRTL() != "") {
         <?php if ($this->module_lib->hasModule('online_course') && $this->module_lib->hasModule('online_course')) {?>
         <script src="<?php echo base_url(); ?>backend/js/studentcourse.js"></script>
         <?php }?>
-
+<?php if ($this->customlib->getAdminUiStyle() === 'modern'): ?>
+  <link rel="stylesheet" href="<?php echo base_url('backend/dist/css/modern-admin.css?v=733'); ?>">
+<?php endif; ?>
     </head>
     <script>
          var baseurl = "<?php echo base_url(); ?>";
     </script>
 
-    <body class="hold-transition skin-blue fixed sidebar-mini">
+    <body class="hold-transition skin-blue fixed sidebar-mini<?php echo ($this->customlib->getAdminUiStyle() === 'modern') ? ' ss-modern-ui' : ''; ?>">
  
         <div class="wrapper">
             <header class="main-header" id="alert">

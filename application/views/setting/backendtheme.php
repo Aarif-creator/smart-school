@@ -45,13 +45,13 @@
                             <div class="box-body">
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <h3 class="template-form-label mt5">Admin Panel Design</h3>
+                                        <h3 class="template-form-label mt5">Portal UI Design</h3>
                                         <div class="btn-group" role="group" style="margin-bottom:14px;">
                                             <button type="button" class="btn btn-sm ui-style-btn <?php echo ($current_ui_style === 'classic') ? 'btn-primary' : 'btn-default'; ?>" data-style="classic">
                                                 <i class="fa fa-columns"></i> Classic (Original)
                                             </button>
                                             <button type="button" class="btn btn-sm ui-style-btn <?php echo ($current_ui_style === 'modern') ? 'btn-primary' : 'btn-default'; ?>" data-style="modern">
-                                                <i class="fa fa-sparkles fa-magic"></i> Modern Portal
+                                                <i class="fa fa-sparkles fa-magic"></i> Modern (Tabler)
                                             </button>
                                         </div>
 

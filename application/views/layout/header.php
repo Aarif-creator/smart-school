@@ -168,7 +168,7 @@
 		}
   </style>
 <?php if ($this->customlib->getAdminUiStyle() === 'modern'): ?>
-  <link rel="stylesheet" href="<?php echo base_url('backend/dist/css/modern-admin.css?v=732'); ?>">
+  <link rel="stylesheet" href="<?php echo base_url('backend/dist/css/modern-admin.css?v=733'); ?>">
 <?php endif; ?>
     </head>
 	

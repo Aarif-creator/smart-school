@@ -1,21 +1,25 @@
 /* ==========================================================================
-   Smart School — Modern Portal Skin (PreSkool / Scholix Light SaaS Style)
-   Loaded at end of <head> only when "Modern Portal" is selected.
+   Smart School — Tabler-Inspired Modern Portal Skin
+   Loaded at end of <head> for all roles when "Modern (Tabler)" is active.
+   Tokens aligned with Tabler Slate palette & layout conventions.
    ========================================================================== */
 
 body.ss-modern-ui {
-    --ss-bg: #f8f9fc;
+    --tblr-primary: var(--bs-primary, #066fd1);
+    --tblr-primary-rgb: 6, 111, 209;
+    --ss-bg: #f6f8fb;
     --ss-surface: #ffffff;
-    --ss-surface-alt: #f9fafb;
-    --ss-border: #eaecf0;
-    --ss-border-strong: #d0d5dd;
-    --ss-text: #101828;
-    --ss-text-muted: #667085;
-    --ss-nav-text: #475467;
-    --ss-pill-bg: #eef2ff;
-    --ss-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
-    --ss-radius: 12px;
-    --ss-radius-sm: 8px;
+    --ss-surface-alt: #f8fafc;
+    --ss-border: #e2e8f0;
+    --ss-border-strong: #cbd5e1;
+    --ss-text: #182433;
+    --ss-text-muted: #64748b;
+    --ss-nav-text: #475569;
+    --ss-pill-bg: rgba(6, 111, 209, 0.08);
+    --ss-shadow: 0 1px 2px rgba(24, 36, 51, 0.04);
+    --ss-shadow-hover: 0 4px 12px rgba(24, 36, 51, 0.06);
+    --ss-radius: 8px;
+    --ss-radius-sm: 6px;
     font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     color: var(--ss-text);
     background-color: var(--ss-bg);
@@ -23,16 +27,17 @@ body.ss-modern-ui {
 }
 
 body.ss-modern-ui.dark {
-    --ss-bg: #0b1120;
-    --ss-surface: #111827;
-    --ss-surface-alt: #1e293b;
-    --ss-border: #1f2937;
-    --ss-border-strong: #334155;
+    --ss-bg: #0f172a;
+    --ss-surface: #1e293b;
+    --ss-surface-alt: #263449;
+    --ss-border: #334155;
+    --ss-border-strong: #475569;
     --ss-text: #f1f5f9;
     --ss-text-muted: #94a3b8;
     --ss-nav-text: #cbd5e1;
-    --ss-pill-bg: rgba(115, 103, 240, 0.16);
-    --ss-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+    --ss-pill-bg: rgba(6, 111, 209, 0.18);
+    --ss-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+    --ss-shadow-hover: 0 4px 14px rgba(0, 0, 0, 0.4);
 }
 
 /* Canvas & Wrapper */
@@ -74,7 +79,7 @@ body.ss-modern-ui .main-header .navbar .sidebar-session {
 
 body.ss-modern-ui .main-header .navbar .nav > li > a:hover,
 body.ss-modern-ui .main-header .sidebar-toggle:hover {
-    color: var(--bs-primary, #3d5ee1) !important;
+    color: var(--tblr-primary) !important;
     background-color: var(--ss-surface-alt) !important;
 }
 
@@ -97,7 +102,7 @@ body.ss-modern-ui .main-header .navbar-form .btn {
     height: 36px;
 }
 
-/* Crisp Light SaaS Sidebar (PreSkool / Scholix style) */
+/* Tabler Vertical Sidebar */
 body.ss-modern-ui .main-sidebar,
 body.ss-modern-ui .left-side {
     background-color: var(--ss-surface) !important;
@@ -124,13 +129,13 @@ body.ss-modern-ui .main-sidebar .sessionul.fixedmenu > li > a {
 }
 
 body.ss-modern-ui .main-sidebar .sessionul.fixedmenu > li > a:hover {
-    border-color: var(--bs-primary, #3d5ee1);
-    color: var(--bs-primary, #3d5ee1) !important;
+    border-color: var(--tblr-primary);
+    color: var(--tblr-primary) !important;
 }
 
 body.ss-modern-ui .sidebar-menu > li > a {
     margin: 2px 10px;
-    padding: 9px 12px;
+    padding: 8px 12px;
     border-radius: var(--ss-radius-sm);
     color: var(--ss-nav-text) !important;
     font-weight: 500;
@@ -145,23 +150,28 @@ body.ss-modern-ui .sidebar-menu > li:hover > a {
     color: var(--ss-text) !important;
 }
 
-body.ss-modern-ui .sidebar-menu > li.active > a,
-body.ss-modern-ui .sidebar-menu > li.menu-open > a {
-    background-color: var(--ss-surface) !important;
-    border: 1px solid var(--ss-border);
-    color: var(--bs-primary, #3d5ee1) !important;
+/* Tabler rule: leaf active gets pill; parent group holding active child stays clean */
+body.ss-modern-ui .sidebar-menu > li.active > a {
+    background-color: var(--ss-pill-bg) !important;
+    color: var(--tblr-primary) !important;
     font-weight: 600;
-    box-shadow: var(--ss-shadow);
+}
+
+body.ss-modern-ui .sidebar-menu > li.treeview.active > a,
+body.ss-modern-ui .sidebar-menu > li.menu-open > a {
+    background-color: transparent !important;
+    color: var(--ss-text) !important;
+    font-weight: 600;
 }
 
 body.ss-modern-ui .sidebar-menu > li > .treeview-menu {
     background: transparent !important;
-    padding: 4px 0 6px 14px;
+    padding: 2px 0 6px 14px;
 }
 
 body.ss-modern-ui .sidebar-menu .treeview-menu > li > a {
     margin: 1px 10px 1px 0;
-    padding: 7px 12px;
+    padding: 6px 12px;
     border-radius: var(--ss-radius-sm);
     color: var(--ss-text-muted) !important;
     background: transparent !important;
@@ -178,14 +188,15 @@ body.ss-modern-ui .sidebar-menu .treeview-menu > li > a:hover {
 body.ss-modern-ui .sidebar-menu .treeview-menu > li.active > a {
     background-color: var(--ss-pill-bg) !important;
     background-image: none !important;
-    color: var(--bs-primary, #3d5ee1) !important;
+    color: var(--tblr-primary) !important;
     font-weight: 600;
 }
 
-/* Dashboard Cards & Boxes */
+/* Dashboard Cards, Stat Tiles & Role Widgets */
 body.ss-modern-ui .box,
 body.ss-modern-ui .panel,
 body.ss-modern-ui .info-box,
+body.ss-modern-ui .small-box,
 body.ss-modern-ui .topprograssstart,
 body.ss-modern-ui .nav-tabs-custom {
     background-color: var(--ss-surface) !important;
@@ -198,16 +209,41 @@ body.ss-modern-ui .nav-tabs-custom {
 
 body.ss-modern-ui .topprograssstart {
     padding: 16px 18px;
-    transition: border-color 0.15s ease, transform 0.15s ease;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
-body.ss-modern-ui .topprograssstart:hover {
-    border-color: var(--bs-primary, #3d5ee1) !important;
-    transform: translateY(-1px);
+body.ss-modern-ui .topprograssstart:hover,
+body.ss-modern-ui .info-box:hover {
+    border-color: var(--ss-border-strong) !important;
+    box-shadow: var(--ss-shadow-hover) !important;
+}
+
+body.ss-modern-ui .info-box {
+    overflow: hidden;
+    color: var(--ss-text) !important;
+}
+
+body.ss-modern-ui .info-box-icon {
+    border-radius: 0 !important;
+}
+
+body.ss-modern-ui .info-box-text {
+    font-size: 11.5px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--ss-text-muted);
+}
+
+body.ss-modern-ui .info-box-number {
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--ss-text);
 }
 
 body.ss-modern-ui .progress.progress-micro,
-body.ss-modern-ui .progress-sm {
+body.ss-modern-ui .progress-sm,
+body.ss-modern-ui .progress-minibar {
     height: 6px;
     border-radius: 999px;
     background-color: var(--ss-surface-alt) !important;
@@ -246,7 +282,17 @@ body.ss-modern-ui .panel-footer {
     padding: 12px 18px;
 }
 
-/* Tabs (Clean Underline Style) */
+/* Student / Parent List Widgets */
+body.ss-modern-ui .user-progress > li {
+    border-bottom: 1px solid var(--ss-border);
+    padding: 10px 0;
+}
+
+body.ss-modern-ui .user-progress > li:last-child {
+    border-bottom: none;
+}
+
+/* Tabs (Tabler Clean Underline Style) */
 body.ss-modern-ui .nav-tabs-custom > .nav-tabs {
     border-bottom: 1px solid var(--ss-border) !important;
     padding: 0 16px;
@@ -262,11 +308,11 @@ body.ss-modern-ui .nav-tabs-custom > .nav-tabs > li > a {
 
 body.ss-modern-ui .nav-tabs-custom > .nav-tabs > li.active {
     border-top: none !important;
-    border-bottom: 2px solid var(--bs-primary, #3d5ee1) !important;
+    border-bottom: 2px solid var(--tblr-primary) !important;
 }
 
 body.ss-modern-ui .nav-tabs-custom > .nav-tabs > li.active > a {
-    color: var(--bs-primary, #3d5ee1) !important;
+    color: var(--tblr-primary) !important;
     font-weight: 600;
     background: transparent !important;
 }
@@ -301,8 +347,8 @@ body.ss-modern-ui .select2-container--default .select2-selection--single {
 }
 
 body.ss-modern-ui .form-control:focus {
-    border-color: var(--bs-primary, #3d5ee1) !important;
-    box-shadow: 0 0 0 3px rgba(61, 94, 225, 0.12) !important;
+    border-color: var(--tblr-primary) !important;
+    box-shadow: 0 0 0 3px rgba(6, 111, 209, 0.14) !important;
 }
 
 body.ss-modern-ui .dropify-wrapper {
@@ -311,7 +357,7 @@ body.ss-modern-ui .dropify-wrapper {
     background-color: var(--ss-surface-alt) !important;
 }
 
-/* Buttons */
+/* Buttons & Badges */
 body.ss-modern-ui .btn {
     border-radius: var(--ss-radius-sm) !important;
     font-weight: 500;
@@ -319,7 +365,7 @@ body.ss-modern-ui .btn {
     padding: 7px 14px;
     background-image: none !important;
     box-shadow: none !important;
-    transition: opacity 0.15s ease;
+    transition: opacity 0.15s ease, border-color 0.15s ease;
 }
 
 body.ss-modern-ui .btn:hover {
@@ -327,8 +373,8 @@ body.ss-modern-ui .btn:hover {
 }
 
 body.ss-modern-ui .btn-primary {
-    background-color: var(--bs-primary, #3d5ee1) !important;
-    border-color: var(--bs-primary, #3d5ee1) !important;
+    background-color: var(--tblr-primary) !important;
+    border-color: var(--tblr-primary) !important;
     color: var(--bs-primary-contrast, #ffffff) !important;
 }
 
@@ -336,6 +382,13 @@ body.ss-modern-ui .btn-default {
     background-color: var(--ss-surface) !important;
     border-color: var(--ss-border-strong) !important;
     color: var(--ss-text) !important;
+}
+
+body.ss-modern-ui .label,
+body.ss-modern-ui .badge {
+    border-radius: 5px;
+    font-weight: 600;
+    padding: 3px 7px;
 }
 
 /* Tables & DataTables */
@@ -346,17 +399,17 @@ body.ss-modern-ui .table {
 body.ss-modern-ui .table > thead > tr > th {
     background-color: var(--ss-surface-alt) !important;
     color: var(--ss-text-muted) !important;
-    font-size: 11.5px;
+    font-size: 11px;
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.04em;
     border-bottom: 1px solid var(--ss-border) !important;
-    padding: 11px 12px;
+    padding: 10px 12px;
 }
 
 body.ss-modern-ui .table > tbody > tr > td {
     border-top: 1px solid var(--ss-border) !important;
-    padding: 11px 12px;
+    padding: 10px 12px;
     vertical-align: middle;
 }
 
@@ -372,12 +425,28 @@ body.ss-modern-ui .pagination > li > span {
     border-color: var(--ss-border) !important;
 }
 
+/* FullCalendar */
+body.ss-modern-ui .fc-button {
+    background: var(--ss-surface) !important;
+    border: 1px solid var(--ss-border-strong) !important;
+    color: var(--ss-text) !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    border-radius: var(--ss-radius-sm) !important;
+}
+
+body.ss-modern-ui .fc-state-active {
+    background: var(--tblr-primary) !important;
+    border-color: var(--tblr-primary) !important;
+    color: #ffffff !important;
+}
+
 /* Modals, Alerts & Footer */
 body.ss-modern-ui .modal-content {
     background-color: var(--ss-surface) !important;
     border: 1px solid var(--ss-border);
     border-radius: var(--ss-radius);
-    box-shadow: 0 18px 40px rgba(16, 24, 40, 0.16);
+    box-shadow: 0 18px 40px rgba(24, 36, 51, 0.16);
 }
 
 body.ss-modern-ui .modal-header,
@@ -385,7 +454,8 @@ body.ss-modern-ui .modal-footer {
     border-color: var(--ss-border) !important;
 }
 
-body.ss-modern-ui .alert {
+body.ss-modern-ui .alert,
+body.ss-modern-ui .dashalert {
     border-radius: var(--ss-radius-sm);
     border-width: 1px;
 }

@@ -757,7 +757,7 @@ class Customlib
                 }
             }
         }
-        return 'classic';
+        return 'modern';
     }
 
     public function setAdminUiStyle($style)
