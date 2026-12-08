@@ -118,8 +118,8 @@ body.ss-vuexy-ui .main-header .logo {
     border-right: 1px solid var(--vx-border) !important;
     border-bottom: none !important;
     width: 250px !important;
-    height: 68px !important;
-    line-height: 68px !important;
+    height: 58px !important;
+    line-height: 58px !important;
 }
 
 body.ss-vuexy-ui.sidebar-collapse .main-header .logo {
@@ -222,7 +222,17 @@ body.ss-vuexy-ui .left-side {
     border-right: 1px solid var(--vx-border) !important;
     box-shadow: var(--vx-shadow-sm) !important;
     width: 250px !important;
-    padding-top: 72px !important;
+    padding-top: 58px !important;
+}
+
+body.ss-vuexy-ui .main-sidebar .sidebar {
+    padding-top: 6px !important;
+    margin-top: 0 !important;
+}
+
+body.ss-vuexy-ui .main-sidebar .search-form2 {
+    margin: 6px 12px !important;
+    padding: 0 !important;
 }
 
 body.ss-vuexy-ui.sidebar-collapse .main-sidebar,
@@ -231,9 +241,12 @@ body.ss-vuexy-ui.sidebar-collapse .left-side {
 }
 
 body.ss-vuexy-ui .main-sidebar .sessionul.fixedmenu {
+    position: static !important;
+    top: auto !important;
+    z-index: auto !important;
     background-color: transparent !important;
     border-bottom: 1px solid var(--vx-border) !important;
-    margin: 4px 12px 10px !important;
+    margin: 0 12px 8px !important;
     padding: 0 0 10px !important;
     display: flex !important;
     flex-direction: column !important;
