@@ -77,6 +77,77 @@ foreach ($notifications as $notice_key => $notice_value) {
             <?php endforeach; ?>
 
         </div>
+<?php if ($this->customlib->getAdminUiStyle() === 'vuexy'): ?>
+        <?php
+        $vx_staff_present = isset($Staffattendence_data) ? (int) $Staffattendence_data : 0;
+        $vx_staff_total   = isset($getTotalStaff_data) ? (int) $getTotalStaff_data : 0;
+        $vx_students_tot  = isset($total_students) ? (int) $total_students : 0;
+        $vx_stu_present   = isset($attendence_data) ? (int) (($attendence_data['total_half_day'] ?? 0) + ($attendence_data['total_late'] ?? 0) + ($attendence_data['total_present'] ?? 0)) : 0;
+        $vx_stu_pct       = ($vx_students_tot > 0) ? round(($vx_stu_present / $vx_students_tot) * 100) : 0;
+        $vx_staff_pct     = isset($percentTotalStaff_data) ? round((float) $percentTotalStaff_data) : 0;
+        $vx_fees_pct      = isset($fessprogressbar) ? round((float) $fessprogressbar) : 0;
+        ?>
+        <div class="row vx-hero-row">
+            <div class="col-lg-8 col-md-7 col-sm-12">
+                <div class="vx-hero-card">
+                    <div class="vx-hero-head">
+                        <div>
+                            <h4 class="vx-hero-title">Welcome back, <?php echo html_escape($this->customlib->getAdminSessionUserName()); ?></h4>
+                            <p class="vx-hero-sub"><?php echo html_escape($this->setting_model->getCurrentSchoolName()); ?> &middot; Session <?php echo html_escape($this->setting_model->getCurrentSessionName()); ?></p>
+                        </div>
+                        <span class="vx-hero-badge"><i class="fa fa-sparkles fa-bolt"></i> Live Overview</span>
+                    </div>
+                    <div class="vx-hero-stats">
+                        <div class="vx-hero-stat">
+                            <span class="vx-stat-pill"><?php echo $vx_students_tot; ?></span>
+                            <span class="vx-stat-label">Total Students</span>
+                        </div>
+                        <div class="vx-hero-stat">
+                            <span class="vx-stat-pill"><?php echo $vx_staff_present; ?>/<?php echo $vx_staff_total; ?></span>
+                            <span class="vx-stat-label">Staff Present</span>
+                        </div>
+                        <div class="vx-hero-stat">
+                            <span class="vx-stat-pill"><?php echo isset($total_paid) ? (int) $total_paid : 0; ?>/<?php echo isset($total_fees) ? (int) $total_fees : 0; ?></span>
+                            <span class="vx-stat-label">Fees Paid</span>
+                        </div>
+                        <div class="vx-hero-stat">
+                            <span class="vx-stat-pill"><?php echo isset($total_complete) ? (int) $total_complete : 0; ?>/<?php echo isset($total_enquiry) ? (int) $total_enquiry : 0; ?></span>
+                            <span class="vx-stat-label">Converted Leads</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-5 col-sm-12">
+                <div class="box vx-pulse-card">
+                    <div class="vx-pulse-title">Today's Pulse</div>
+                    <div class="vx-pulse-item">
+                        <span class="vx-pulse-icon vx-ico-purple"><i class="fa fa-graduation-cap"></i></span>
+                        <div class="vx-pulse-meta">
+                            <strong>Student Attendance</strong>
+                            <small><?php echo $vx_stu_present; ?> of <?php echo $vx_students_tot; ?> present</small>
+                        </div>
+                        <span class="vx-pulse-val"><?php echo $vx_stu_pct; ?>%</span>
+                    </div>
+                    <div class="vx-pulse-item">
+                        <span class="vx-pulse-icon vx-ico-green"><i class="fa fa-users"></i></span>
+                        <div class="vx-pulse-meta">
+                            <strong>Staff Attendance</strong>
+                            <small><?php echo $vx_staff_present; ?> of <?php echo $vx_staff_total; ?> present</small>
+                        </div>
+                        <span class="vx-pulse-val"><?php echo $vx_staff_pct; ?>%</span>
+                    </div>
+                    <div class="vx-pulse-item">
+                        <span class="vx-pulse-icon vx-ico-cyan"><i class="fa fa-money"></i></span>
+                        <div class="vx-pulse-meta">
+                            <strong>Fees Collection</strong>
+                            <small><?php echo isset($total_paid) ? (int) $total_paid : 0; ?> of <?php echo isset($total_fees) ? (int) $total_fees : 0; ?> paid</small>
+                        </div>
+                        <span class="vx-pulse-val"><?php echo $vx_fees_pct; ?>%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+<?php endif; ?>
 		
 		
         <div class="row">
